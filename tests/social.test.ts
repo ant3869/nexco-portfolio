@@ -1,8 +1,56 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { channels, collections, filters, reposFrom, threadsFrom } from '../src/data/social.ts'
+import {
+  channels,
+  collections,
+  filters,
+  rankedVideos,
+  youtubeGallery,
+  savedUploads,
+  reposFrom,
+  threadsFrom,
+} from '../src/data/social.ts'
 import { topUploads } from '../functions/api/youtube.ts'
+
+test('live counts attach to the original clips without repeating videos or losing local artwork', () => {
+  const original = collections.YouTube
+  const updated = rankedVideos([
+    { id: 'OwWkHsjrHbk', title: 'Earth', views: 100 },
+    { id: 'OwWkHsjrHbk', title: 'Earth', views: 115 },
+    { id: 'tJ2tKEvZGIw', title: 'Proton beam', views: 300 },
+    { id: 'bad', title: 'Invalid', views: 90 },
+    { id: '-A7nD_mlL9w', title: 'Test', views: -20 },
+  ])
+  assert.deepEqual(
+    updated.map((p) => p.views),
+    [300, 115],
+  )
+  const merged = youtubeGallery(updated)
+  assert.equal(merged.length, 4)
+  assert.equal(merged[1].image, '/images/art-1.jpg')
+  assert.equal(new Set(merged.map((p) => p.url)).size, 4)
+  assert.deepEqual(youtubeGallery([]), original)
+  assert.deepEqual(
+    youtubeGallery(savedUploads).map((v) => v.url),
+    original.map((v) => v.url),
+  )
+  assert.ok(original.every((post) => post.views === undefined))
+})
+
+test('new uploads supplement the four existing videos, and each TikTok player opens its matching post', () => {
+  const extra = rankedVideos([{ id: 'abcdefghijk', title: 'New video', views: 5 }])
+  assert.equal(youtubeGallery(extra).length, 5)
+  assert.equal(collections.TikTok.length, 4)
+  for (const clip of collections.TikTok) {
+    assert.ok(clip.player)
+    assert.equal(
+      new URL(clip.url).pathname.split('/').at(-1),
+      new URL(clip.player).pathname.split('/').at(-1),
+    )
+    assert.ok(clip.views && clip.views > 0)
+  }
+})
 
 test('all six channels have a profile and four featured posts open real media', () => {
   assert.equal(new Set(filters).size, 7)

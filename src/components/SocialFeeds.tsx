@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ArrowBigUp, GitFork, MessageCircle, Star } from 'lucide-react'
 import {
-  type Post,
+  rankedVideos,
+  savedUploads,
+  youtubeGallery,
   redditTop,
   repoFeed,
   reposFrom,
   savedRepos,
   threadsFrom,
-  video,
 } from '../data/social'
 
-function useList<T>(url: string, parse: (input: unknown) => T[]) {
+function useList<T>(url: string | null, parse: (input: unknown) => T[]) {
   const [rows, setRows] = useState<T[] | null>(null)
   useEffect(() => {
+    if (!url) return
     const controller = new AbortController()
     let active = true
     const timer = setTimeout(() => controller.abort(), 6500)
@@ -33,50 +35,10 @@ function useList<T>(url: string, parse: (input: unknown) => T[]) {
   return rows
 }
 
-function videos(data: unknown) {
-  if (!Array.isArray(data)) return []
-  return data.flatMap((item) => {
-    if (
-      !item ||
-      typeof item.id !== 'string' ||
-      !/^[\w-]{11}$/.test(item.id) ||
-      typeof item.title !== 'string' ||
-      !Number.isSafeInteger(item.views) ||
-      item.views < 0
-    )
-      return []
-    return [{ ...video(item.id, item.title), kind: 'Video', views: item.views as number }]
-  })
-}
-
-export function PopularUploads({ open }: { open: (post: Post) => void }) {
-  const posts = useList('/api/youtube', videos)
-  return (
-    <div className="mt-7">
-      <div className="feed-caption">
-        {posts?.length ? <h3>Most viewed recent uploads</h3> : null}
-        <a
-          className="line-link"
-          href="https://www.youtube.com/@nexcomedia1697/videos?view=0&sort=p&flow=grid"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Popular on YouTube <ArrowUpRight size={16} />
-        </a>
-      </div>
-      {posts?.map((post) => (
-        <button
-          key={post.url}
-          className="thread w-full text-left"
-          type="button"
-          onClick={() => open(post)}
-        >
-          <strong>{post.title}</strong>
-          <span className="feed-stats shrink-0">{post.views.toLocaleString('en-US')} views</span>
-        </button>
-      ))}
-    </div>
-  )
+export function useYouTube(enabled: boolean) {
+  const rows = useList(enabled ? '/api/youtube' : null, rankedVideos)
+  const fresh = !!rows?.length
+  return { fresh, posts: youtubeGallery(fresh ? rows : savedUploads) }
 }
 
 function contributions(data: unknown) {
@@ -162,6 +124,28 @@ export function CodeFeed() {
 
 export function RedditFeed() {
   const posts = useList('/api/reddit?feed=top', threadsFrom)
+  if (!posts?.length)
+    return (
+      <div className="reddit-links" aria-busy={posts === null}>
+        <div>
+          <h3>Reddit discussions</h3>
+          <p role="status">
+            {posts === null ? 'Checking for top posts…' : 'Browse posts directly on Reddit.'}
+          </p>
+        </div>
+        <a className="btn" href={redditTop} target="_blank" rel="noreferrer">
+          Top posts <ArrowUpRight size={16} />
+        </a>
+        <a
+          className="line-link"
+          href="https://www.reddit.com/user/SuperHands3869/submitted/?sort=new"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Latest posts <ArrowUpRight size={16} />
+        </a>
+      </div>
+    )
   return (
     <div className="feed-view">
       <div className="feed-caption">
@@ -170,33 +154,21 @@ export function RedditFeed() {
           See all on Reddit <ArrowUpRight size={16} />
         </a>
       </div>
-      {posts?.length ? (
-        posts.map((post) => (
-          <a className="thread" key={post.url} href={post.url} target="_blank" rel="noreferrer">
-            <div>
-              <div className="feed-stats mb-2">
-                {post.community}
-                <ArrowBigUp size={16} aria-label="Score" />
-                {post.score}
-                <MessageCircle size={14} aria-label="Comments" />
-                {post.comments}
-              </div>
-              <strong>{post.title}</strong>
+      {posts.map((post) => (
+        <a className="thread" key={post.url} href={post.url} target="_blank" rel="noreferrer">
+          <div>
+            <div className="feed-stats mb-2">
+              {post.community}
+              <ArrowBigUp size={16} aria-label="Score" />
+              {post.score}
+              <MessageCircle size={14} aria-label="Comments" />
+              {post.comments}
             </div>
-            <ArrowUpRight size={19} />
-          </a>
-        ))
-      ) : (
-        <div className="feed-fallback">
-          <MessageCircle size={36} />
-          <p role="status">
-            {posts === null ? 'Loading public posts…' : 'The Reddit feed is unavailable here.'}
-          </p>
-          <a className="btn" href={redditTop} target="_blank" rel="noreferrer">
-            Open top posts <ArrowUpRight size={17} />
-          </a>
-        </div>
-      )}
+            <strong>{post.title}</strong>
+          </div>
+          <ArrowUpRight size={19} />
+        </a>
+      ))}
     </div>
   )
 }

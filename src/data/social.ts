@@ -21,8 +21,11 @@ export interface Post {
   kind: string
   url: string
   image?: string
+  backup?: string
   player?: string
   artwork?: boolean
+  views?: number
+  icon?: 'eye' | 'tv' | 'circuit'
 }
 
 export function video(id: string, title: string): Post {
@@ -36,7 +39,7 @@ export function video(id: string, title: string): Post {
   }
 }
 
-const beam = video('tJ2tKEvZGIw', 'Ghostbusters proton beam')
+const beam = { ...video('tJ2tKEvZGIw', 'Ghostbusters proton beam'), backup: '/images/pack2.jpg' }
 const vegeta = video('WZGYdTfGNgQ', 'Planet Vegeta mockup')
 const earth = { ...video('OwWkHsjrHbk', 'Planet Earth'), image: '/images/art-1.jpg' }
 const tracking = video('-A7nD_mlL9w', 'Motion-tracked face test')
@@ -52,8 +55,8 @@ function reel(id: string, title: string, image?: string): Post {
 }
 const pack = reel('DPhFv8QDkUl', 'Proton pack in action', '/images/pack1.jpg')
 const test = reel('DGIiKWEoYkj', 'PKE meter field test', '/images/pke1.png')
-const wiring = reel('C2V8YiFu9du', 'Inside the PKE meter')
-const tinyTV = reel('DSNoFnAjtMe', 'My YouTube channel on a tiny TV')
+const wiring: Post = { ...reel('C2V8YiFu9du', 'Inside the PKE meter'), icon: 'circuit' }
+const tinyTV: Post = { ...reel('DSNoFnAjtMe', 'My YouTube channel on a tiny TV'), icon: 'tv' }
 
 const pke: Post = {
   title: 'PKE meter demo',
@@ -63,6 +66,36 @@ const pke: Post = {
   url: 'https://www.tiktok.com/@nexcomedia/video/7345535167726947630',
   player: 'https://www.tiktok.com/player/v1/7345535167726947630?autoplay=1',
 }
+
+// TikTok's Popular tab and YouTube's public feed, checked December 16, 2026.
+export const viewDate = 'Dec 16, 2026'
+function clip(id: string, title: string, views: number, image?: string): Post {
+  return {
+    title,
+    network: 'TikTok',
+    kind: 'Video',
+    views,
+    image,
+    url: `https://www.tiktok.com/@nexcomedia/video/${id}`,
+    player: `https://www.tiktok.com/player/v1/${id}?autoplay=1`,
+  }
+}
+
+const popularClips: Post[] = [
+  clip('7016670670801145093', 'Earth orbit', 4207, earth.image),
+  { ...clip('7016469944229465350', 'Eye effect showcase', 4486), icon: 'eye' },
+  clip('7337244902201380142', 'PKE meter with EMF detection', 3905, pke.image),
+  {
+    ...clip('7021238864824126726', 'Ghostbusters ballroom effect', 1695, beam.image),
+    backup: beam.backup,
+  },
+]
+
+export const savedUploads: Post[] = [
+  { ...beam, views: 5268 },
+  { ...vegeta, views: 908 },
+  { ...earth, views: 157 },
+]
 
 const artBase = 'https://www.deviantart.com/ant3869/art/'
 const earthStill: Post = {
@@ -100,7 +133,34 @@ export const collections: Record<Exclude<Filter, 'GitHub' | 'Reddit'>, Post[]> =
   YouTube: [beam, vegeta, earth, tracking],
   Instagram: [pack, test, tinyTV, wiring],
   DeviantArt: [earthStill, props, layout, titleArt],
-  TikTok: [pke],
+  TikTok: popularClips,
+}
+
+export function rankedVideos(input: unknown): Post[] {
+  if (!Array.isArray(input)) return []
+  const unique = new Map<string, Post>()
+  for (const row of input) {
+    const { id, title, views } = record(row)
+    if (
+      typeof id !== 'string' ||
+      !/^[\w-]{11}$/.test(id) ||
+      typeof title !== 'string' ||
+      !title.trim() ||
+      !count(views)
+    )
+      continue
+    const item = video(id, title)
+    const curated = collections.YouTube.find((p) => p.url === item.url)
+    const existing = unique.get(item.url)
+    if (!existing || (existing.views ?? 0) < views)
+      unique.set(item.url, { ...(curated ?? item), views, kind: curated?.kind ?? 'Video' })
+  }
+  return [...unique.values()].sort((a, b) => (b.views ?? 0) - (a.views ?? 0)).slice(0, 3)
+}
+
+export function youtubeGallery(ranked: Post[]) {
+  const seen = new Set(ranked.map((p) => p.url))
+  return [...ranked, ...collections.YouTube.filter((item) => !seen.has(item.url))]
 }
 
 export interface Repo {

@@ -37,12 +37,13 @@ Keep service keys out of client variables and source control. The contact functi
 
 ## Social highlights
 
-The featured view reads local media. Selecting a channel loads its feed. Players and the TikTok profile widget load only on request.
+The featured view reads local media. Selecting a channel loads its feed. YouTube and TikTok players load only when a visitor opens a video.
 
-- YouTube keeps the four original motion tests. `/api/youtube` ranks the three most viewed videos in the public upload feed linked from Instagram. Successful results are cached for one hour. This is a recent sample. The Popular link opens the channel for a longer view.
+- YouTube keeps the four original motion tests. `/api/youtube` ranks the three most viewed videos in the public upload feed and caches results for one hour. Matching videos show their counts on the original cards. A dated snapshot covers feed outages. The Popular link opens the channel for a longer view.
 - Reddit supports `user`, `technology` and `top` on `/api/reddit?feed=top` with a 10-minute cache. The gallery shows up to five public, non-mature posts by score and links directly to the Top page if access fails.
 - GitHub ranks six public, non-fork repositories by stars. A dated snapshot backs up the search API. The contribution graph appears if the public contribution service returns 52 weeks.
-- Instagram, TikTok and DeviantArt highlights are curated. Instagram uses project images or icons as covers. The gallery does not display sample engagement numbers.
+- TikTok displays four clips from the profile’s Popular tab, with the date the view counts were checked. Update `popularClips`, `savedUploads` and `viewDate` together in `src/data/social.ts` after checking both sources.
+- Instagram and DeviantArt highlights are curated. The gallery uses project photos or icons where a permanent cover is unavailable.
 
 ## Editing the site
 

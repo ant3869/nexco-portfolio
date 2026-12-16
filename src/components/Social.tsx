@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   Expand,
+  Eye,
   Github,
   Instagram,
   Layers,
@@ -11,8 +12,8 @@ import {
   X,
   Youtube,
 } from 'lucide-react'
-import { channels, collections, filters, type Filter, type Post } from '../data/social'
-import { CodeFeed, PopularUploads, RedditFeed } from './SocialFeeds'
+import { channels, collections, filters, viewDate, type Filter, type Post } from '../data/social'
+import { CodeFeed, useYouTube, RedditFeed } from './SocialFeeds'
 
 const logos = {
   TikTok:
@@ -34,21 +35,23 @@ function Mark({ name, size = 18 }: { name: Filter; size?: number }) {
 }
 
 function Cover({ post }: { post: Post }) {
-  const [failed, setFailed] = useState(false)
-  if (!post.image || failed) {
-    const Icon = post.title.includes('TV')
-      ? Tv
-      : post.network === 'Instagram'
-        ? CircuitBoard
-        : Youtube
+  const [src, setSrc] = useState(post.image)
+  if (!src) {
+    const Icon = post.icon && { tv: Tv, circuit: CircuitBoard, eye: Eye }[post.icon]
     return (
       <span className="cover-icon">
-        <Icon size={30} />
+        {Icon ? <Icon size={30} /> : <Mark name={post.network} size={30} />}
       </span>
     )
   }
   return (
-    <img alt="" src={post.image} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+    <img
+      alt=""
+      src={src}
+      loading="lazy"
+      decoding="async"
+      onError={() => setSrc(src === post.backup ? undefined : post.backup)}
+    />
   )
 }
 
@@ -63,6 +66,10 @@ function PostLink({
 }) {
   const Action = post.player ? Play : post.artwork ? Expand : ArrowUpRight
   const action = post.player ? 'Play' : post.artwork ? 'Enlarge' : 'Open'
+  const views =
+    post.views === undefined
+      ? ''
+      : post.views.toLocaleString('en-US') + (post.views === 1 ? ' view' : ' views')
   const inner = (
     <>
       <span className="post-cover">
@@ -72,9 +79,9 @@ function PostLink({
         <span className="post-network">
           <Mark name={post.network} size={16} />
           {post.network}
-          {lead && <span>{post.kind}</span>}
+          {views ? <span className="views">{views}</span> : lead && <span>{post.kind}</span>}
         </span>
-        <strong>{post.title}</strong>
+        <strong title={post.title}>{post.title}</strong>
       </span>
       <span className="post-action">
         <Action size={lead ? 21 : 17} fill={post.player ? 'currentColor' : 'none'} />
@@ -83,7 +90,7 @@ function PostLink({
   )
   const props = {
     className: lead ? 'post-lead' : 'post-row',
-    'aria-label': `${action} ${post.title} · ${post.network}`,
+    'aria-label': [`${action} ${post.title}`, post.network, views].filter(Boolean).join(' · '),
     'data-channel': post.network,
   }
   return post.player || post.artwork ? (
@@ -141,46 +148,17 @@ function Viewer({ post, close }: { post: Post; close: () => void }) {
   )
 }
 
-const creator = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:16px system-ui;color:white}a{color:#00f0ff}</style>
-<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@nexcomedia" data-unique-id="nexcomedia" data-embed-type="creator"><section><a href="https://www.tiktok.com/@nexcomedia" target="_blank" rel="noreferrer">Watch @nexcomedia on TikTok ↗</a></section></blockquote>
-<script async src="https://www.tiktok.com/embed.js"></script>`
-
-function TikTokChannel() {
-  const [show, setShow] = useState(false)
-  return (
-    <div className="creator">
-      {show ? (
-        <iframe
-          title="More videos from @nexcomedia"
-          srcDoc={creator}
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-presentation"
-        />
-      ) : (
-        <>
-          <Mark name="TikTok" size={32} />
-          <h3>@nexcomedia</h3>
-          <button className="btn" type="button" onClick={() => setShow(true)}>
-            Load recent videos <Play size={15} />
-          </button>
-        </>
-      )}
-      <a
-        className="line-link"
-        href="https://www.tiktok.com/@nexcomedia"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Visit TikTok <ArrowUpRight size={16} />
-      </a>
-    </div>
-  )
-}
-
 export default function Social() {
   const [active, setActive] = useState<Filter>('Featured')
   const [post, setPost] = useState<Post | null>(null)
   const channel = channels.find((c) => c.name === active)
-  const posts = active === 'GitHub' || active === 'Reddit' ? null : collections[active]
+  const youtube = useYouTube(active === 'YouTube')
+  const posts =
+    active === 'GitHub' || active === 'Reddit'
+      ? null
+      : active === 'YouTube'
+        ? youtube.posts
+        : collections[active]
   return (
     <section className="shell social" id="social" aria-labelledby="social-heading" data-reveal>
       <div className="social-heading">
@@ -221,21 +199,44 @@ export default function Social() {
           <RedditFeed />
         ) : (
           posts && (
-            <div className="post-grid">
-              <PostLink post={posts[0]} lead open={setPost} />
-              {active === 'TikTok' ? (
-                <TikTokChannel />
-              ) : (
+            <>
+              <div className="post-grid">
+                <PostLink post={posts[0]} lead open={setPost} />
                 <div className="post-list">
-                  {posts.slice(1).map((item) => (
+                  {posts.slice(1, 4).map((item) => (
+                    <PostLink key={item.url} post={item} open={setPost} />
+                  ))}
+                </div>
+              </div>
+              {posts.length > 4 && (
+                <div className="more-clips">
+                  {posts.slice(4).map((item) => (
                     <PostLink key={item.url} post={item} open={setPost} />
                   ))}
                 </div>
               )}
-            </div>
+            </>
           )
         )}
-        {active === 'YouTube' && <PopularUploads open={setPost} />}
+        {(active === 'TikTok' || active === 'YouTube') && (
+          <div className="clip-meta">
+            <span>
+              {active === 'YouTube' && youtube.fresh
+                ? 'Most viewed recent uploads'
+                : `Views as of ${viewDate}`}
+            </span>
+            {active === 'YouTube' && (
+              <a
+                href="https://www.youtube.com/@nexcomedia1697/videos?view=0&sort=p&flow=grid"
+                target="_blank"
+                rel="noreferrer"
+                className="line-link"
+              >
+                Popular on YouTube <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
+        )}
       </section>
       {post && <Viewer post={post} close={() => setPost(null)} />}
     </section>
