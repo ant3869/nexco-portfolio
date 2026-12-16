@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, Github, Menu, X } from 'lucide-react'
 import Field from './Field'
 
 export const github = 'https://github.com/ant3869'
-const links = ['Work', 'Engineering', 'Studio']
+const links = ['Work', 'Engineering', 'Social', 'Studio']
 
 export function Brand() {
   return (

@@ -1,6 +1,6 @@
 # Nexco Media
 
-Anthony Clark’s portfolio of developer tools, local AI systems, IT automation and electronics. The site runs on React 18, TypeScript, Vite and Tailwind CSS. The two API routes run as Cloudflare Pages Functions.
+Anthony Clark’s portfolio of developer tools, local AI systems, IT automation and electronics. The site runs on React 18, TypeScript, Vite and Tailwind CSS. The API routes run as Cloudflare Pages Functions.
 
 ## Local development
 
@@ -24,7 +24,7 @@ The build type-checks the client, functions and tests before bundling. Biome che
 
 ## Cloudflare Pages
 
-Use the repository root, build command `npm run build`, output directory `dist` and a compatible Node version such as 24. Keep `functions/` at the root when deploying. Uploading only the contents of `dist` omits both API routes.
+Use the repository root, build command `npm run build`, output directory `dist` and a compatible Node version such as 24. Keep `functions/` at the root when deploying. Uploading only the contents of `dist` omits the API routes.
 
 | Setting | Use |
 | --- | --- |
@@ -35,14 +35,21 @@ Use the repository root, build command `npm run build`, output directory `dist` 
 
 Keep service keys out of client variables and source control. The contact function accepts JSON with `name`, `email`, `subject` and `message`. It validates the submitted origin and fields, then forwards the message with the visitor as reply-to. The UI only shows success after a positive JSON response. Test delivery to the intended mailbox after configuring the production environment. No test sends a real message.
 
-The existing GET /api/reddit route supports the user and technology feeds. Its cache lasts 10 minutes. The homepage makes no feed calls. Opening a public project requests that repository’s GitHub stars, forks and last push. Source links and screenshots are usable if GitHub refuses or limits the request.
+## Social highlights
+
+The featured view reads local media. Selecting a channel loads its feed. Players and the TikTok profile widget load only on request.
+
+- YouTube keeps the four original motion tests. `/api/youtube` ranks the three most viewed videos in the public upload feed linked from Instagram. Successful results are cached for one hour. This is a recent sample. The Popular link opens the channel for a longer view.
+- Reddit supports `user`, `technology` and `top` on `/api/reddit?feed=top` with a 10-minute cache. The gallery shows up to five public, non-mature posts by score and links directly to the Top page if access fails.
+- GitHub ranks six public, non-fork repositories by stars. A dated snapshot backs up the search API. The contribution graph appears if the public contribution service returns 52 weeks.
+- Instagram, TikTok and DeviantArt highlights are curated. Instagram uses project images or icons as covers. The gallery does not display sample engagement numbers.
 
 ## Editing the site
 
 - Edit the searchable catalog in `src/data/projects.ts`. Pick the four featured IDs and icons in `src/components/Projects.tsx`. Keep internal projects link-free.
-- Update the social links, videos, artwork and résumé link in `src/components/Studio.tsx`. The original files live under `public/`.
+- Update the profiles, curated posts and saved repository counts in `src/data/social.ts`. The résumé link lives in `src/components/Studio.tsx`. The original files live under `public/`.
 - The field geometry and renderer live in `src/visual/`. The design uses WebGL point sprites with a 2D fallback. Animation pauses offscreen, starts paused under reduced motion and can be toggled manually.
 - Change the site palette in `tailwind.config.js` and `src/index.css`. Section styles are in `src/styles/`. Font files and their licenses are in `src/fonts/`.
-- Legacy URLs /projects, /about, /social and /contact lead to the corresponding archive, bio, artwork or contact section. The root URL is canonical.
+- Legacy URLs /projects, /about, /social and /contact lead to the corresponding archive, bio, social highlights or contact section. The root URL is canonical.
 
 See [DESIGN.md](./DESIGN.md) for the audit, copy decisions and QA notes.

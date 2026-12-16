@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: GET /api/reddit?feed=user|technology
+// Cloudflare Pages Function: GET /api/reddit?feed=user|top|technology
 // Proxies Reddit's JSON API server-side. Reddit blocks anonymous browser
 // requests (no CORS + bot detection), so the site can't call it directly.
 //
@@ -22,6 +22,7 @@ interface PagesContext {
 // Only these feeds may be proxied — never an open proxy.
 const FEEDS: Record<string, { path: string; query: string }> = {
   user: { path: 'user/SuperHands3869/submitted', query: 'limit=10&raw_json=1' },
+  top: { path: 'user/SuperHands3869/submitted', query: 'sort=top&t=all&limit=25&raw_json=1' },
   technology: { path: 'r/technology/top', query: 'limit=5&t=day&raw_json=1' },
 }
 

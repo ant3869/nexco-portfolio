@@ -38,8 +38,7 @@
   .stage button span {
     color: #9faabb;
   }
-  .stage button svg,
-  .studio summary svg {
+  .stage button svg {
     transition: transform 0.3s;
   }
   .stage > section {
@@ -71,8 +70,7 @@
   .stage[data-active='true'] svg {
     color: var(--cyan);
   }
-  .stage[data-active='true'] svg,
-  .studio details[open] summary svg {
+  .stage[data-active='true'] svg {
     transform: rotate(180deg);
   }
   .stage[data-active='true'] > section {
@@ -121,7 +119,7 @@
   }
   .studio {
     border-block: 1px solid #ffffff19;
-    padding-block: clamp(36px, 4vw, 68px) 14px;
+    padding-block: clamp(36px, 4vw, 68px) 0;
   }
   .studio-row {
     display: grid;
@@ -154,38 +152,6 @@
     grid-column: 3;
     grid-row: 1 / 3;
     justify-self: end;
-  }
-  .studio summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 500;
-    cursor: pointer;
-    color: #d1d8e1;
-    border-top: 1px solid var(--rule);
-    padding-block: 1.1rem;
-  }
-  .studio summary::-webkit-details-marker {
-    display: none;
-  }
-  .studio summary:hover {
-    color: var(--cyan);
-  }
-  .art {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .studio .studio .art a img {
-    width: 100%;
-    aspect-ratio: 1.7;
-    object-fit: cover;
-    border-radius: 7px;
-  }
-  .studio .result {
-    font-size: 0.94rem;
-    font-weight: 500;
   }
   .contact {
     display: grid;
@@ -328,12 +294,6 @@
     }
     .studio h2 {
       font-size: clamp(1.48rem, 6.8vw, 2rem);
-    }
-    .art {
-      gap: 8px;
-    }
-    .art a img {
-      aspect-ratio: 1;
     }
     .stage h4 button {
       padding: 0.85rem 1.1rem;

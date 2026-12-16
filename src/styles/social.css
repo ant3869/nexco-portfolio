@@ -1,0 +1,493 @@
+@layer components {
+  .social {
+    margin-block: clamp(62px, 7vw, 112px);
+  }
+  .social-heading,
+  .feed-caption,
+  .thread {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .social-heading {
+    margin-bottom: clamp(20px, 2.2vw, 34px);
+  }
+  .channel-list {
+    display: flex;
+    gap: clamp(14px, 3vw, 50px);
+    border-bottom: 1px solid #ffffff24;
+    margin-bottom: clamp(20px, 2vw, 32px);
+  }
+  .channel-list button,
+  .post-network,
+  .post-action,
+  .feed-stats {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .channel-list button {
+    position: relative;
+    color: #acb5c5;
+    padding: 12px 0 16px;
+    font-size: clamp(0.84rem, 1.14vw, 1rem);
+    font-weight: 550;
+    transition: color 0.2s;
+  }
+  .channel-list button::after {
+    position: absolute;
+    content: "";
+    bottom: -1px;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 14px #00f0ff55;
+    transform: scaleX(0);
+    transition: transform 0.23s;
+  }
+  .channel-list [aria-pressed="true"]::after {
+    transform: scaleX(1);
+  }
+  .channel-list button:hover {
+    color: white;
+  }
+  .channel-list [aria-pressed="true"],
+  .activity:hover {
+    color: var(--cyan);
+  }
+  .social-content {
+    animation: social-in 0.32s ease-out both;
+  }
+  @keyframes social-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 48px);
+  }
+  .post-lead,
+  .post-row {
+    display: flex;
+    position: relative;
+    align-items: center;
+    text-align: left;
+    gap: clamp(14px, 1.6vw, 24px);
+    width: 100%;
+    min-width: 0;
+  }
+  .post-lead {
+    isolation: isolate;
+    align-items: end;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: clamp(22px, 2.6vw, 42px);
+    background: #080b11;
+    min-height: clamp(325px, 30vw, 465px);
+  }
+  .post-cover {
+    background: #0d1017;
+    display: block;
+    overflow: hidden;
+  }
+  .post-cover img,
+  .cover-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .media-viewer img {
+    width: 100%;
+    max-height: 70dvh;
+    object-fit: contain;
+  }
+  :where(.post-lead:hover, .post-row:hover) .post-cover img {
+    transform: scale(1.055);
+  }
+  .post-cover img[src*="art-3"] {
+    object-fit: contain;
+    background: black;
+  }
+  .post-cover img[src*="pke1"] {
+    object-position: center 35%;
+  }
+  .post-lead[data-channel="Instagram"] img,
+  .post-lead[data-channel="TikTok"] img {
+    object-position: center 42%;
+  }
+  .post-lead .post-cover,
+  .post-lead::before,
+  .post-lead::after {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .post-lead::before,
+  .post-lead::after {
+    content: "";
+    z-index: -1;
+  }
+  .post-lead::before {
+    background: linear-gradient(0deg, #03060ceb 0%, #03060c70 29%, transparent 65%);
+  }
+  .post-lead::after {
+    border: 1px solid #ffffff29;
+    border-radius: inherit;
+    box-shadow: inset 0 1px #ffffff10;
+    transition: border-color 0.2s;
+  }
+  .post-lead:hover::after {
+    border-color: #00f0ff93;
+  }
+  .post-action {
+    margin-left: auto;
+    flex: none;
+  }
+  .post-lead .post-action {
+    width: clamp(50px, 4.6vw, 68px);
+    aspect-ratio: 1;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--cyan);
+    color: #041114;
+    box-shadow: 0 0 28px #00f0ff24;
+    transition:
+      transform 0.25s,
+      background 0.25s;
+  }
+  :where(.post-lead):hover .post-action {
+    transform: scale(1.065);
+    background: #80f8ff;
+  }
+  .post-copy {
+    min-width: 0;
+  }
+  .post-copy strong {
+    font-family: "Space Grotesk", sans-serif;
+    display: block;
+    letter-spacing: -0.035em;
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  .post-lead strong {
+    font-size: clamp(1.8rem, 3.1vw, 3.25rem);
+    margin-top: 10px;
+  }
+  .post-network,
+  .feed-stats,
+  .feed-caption > span {
+    font:
+      500 0.76rem / 1.45 "JetBrains Mono",
+      monospace;
+    color: #aebaca;
+  }
+  .post-network {
+    gap: 7px;
+  }
+  .post-lead .post-network {
+    color: #e4e9f2;
+  }
+  .post-network span {
+    border-left: 1px solid #ffffff60;
+    padding-left: 12px;
+    margin-left: 5px;
+  }
+  .post-list {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .post-row {
+    min-height: 102px;
+  }
+  .post-row + .post-row {
+    border-top: 1px solid #ffffff20;
+  }
+  .post-row .post-cover {
+    width: 31%;
+    aspect-ratio: 1.66;
+    flex: none;
+    border-radius: 7px;
+  }
+  .post-row strong {
+    font-size: clamp(1.02rem, 1.52vw, 1.38rem);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .post-row .post-action {
+    color: #aebaca;
+    transition:
+      transform 0.25s,
+      color 0.25s;
+  }
+  .post-row:hover .post-action {
+    color: var(--cyan);
+    transform: translate(2px, -2px);
+  }
+  :where(.post-row[data-channel="Instagram"] .post-network) svg {
+    color: #ff8bad;
+  }
+  :where(.post-row[data-channel="TikTok"] .post-network) svg {
+    color: #53f8ee;
+  }
+  :where(.post-row[data-channel="DeviantArt"] .post-network) svg {
+    color: #58ee99;
+  }
+  :where(.post-row[data-channel="YouTube"] .post-network) svg {
+    color: #ff6975;
+  }
+  .cover-icon,
+  .creator,
+  .feed-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .cover-icon {
+    color: #8cdbe8;
+    background: radial-gradient(ellipse at center, #15323c, #0d121b);
+  }
+  :where(.post-lead) .cover-icon svg {
+    width: 64px;
+    height: 64px;
+  }
+  .creator iframe {
+    width: 100%;
+    height: 390px;
+    border: 0;
+  }
+  .media-viewer {
+    position: fixed;
+    margin: auto;
+    color: white;
+    background: #0d1017;
+    border: 1px solid #ffffff26;
+    border-radius: 12px;
+    width: min(94vw, 1050px, 133vh);
+    max-height: 95dvh;
+  }
+  .media-viewer::backdrop {
+    background: #030409de;
+    backdrop-filter: blur(10px);
+  }
+  .media-viewer iframe {
+    display: block;
+    border: 0;
+    background: black;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .media-viewer[data-portrait="true"] {
+    width: min(94vw, 42dvh, 480px);
+  }
+  .media-viewer[data-portrait="true"] iframe {
+    aspect-ratio: 9 / 16;
+  }
+  .feed-caption {
+    margin-block: 8px 20px;
+    flex-wrap: wrap;
+  }
+  .feed-caption h3 {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+  }
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .repo-grid a,
+  .feed-fallback {
+    background: #0d1017;
+    border: 1px solid #ffffff18;
+    padding: 22px;
+    border-radius: 9px;
+  }
+  .repo-grid a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .repo-grid strong,
+  .thread strong {
+    overflow-wrap: anywhere;
+    font-weight: 550;
+  }
+  .thread:hover strong,
+  .repo-grid a:hover strong {
+    color: var(--cyan);
+  }
+  .feed-stats svg {
+    margin-left: 8px;
+  }
+  .thread {
+    padding: 18px 0;
+    border-top: 1px solid #ffffff1f;
+  }
+  .activity {
+    display: block;
+    margin-top: 26px;
+  }
+  .activity-grid {
+    display: grid;
+    grid-template: repeat(7, 1fr) / repeat(52, 1fr);
+    grid-auto-flow: column;
+    gap: clamp(1px, 0.26vw, 4px);
+  }
+  .activity-grid i {
+    background: #171c25;
+    aspect-ratio: 1.35;
+    border-radius: 2px;
+  }
+  .activity-grid [data-level="1"] {
+    background: #12444d;
+  }
+  .activity-grid [data-level="2"] {
+    background: #127380;
+  }
+  .activity-grid [data-level="3"] {
+    background: #05a9b6;
+  }
+  .activity-grid [data-level="4"] {
+    background: var(--cyan);
+  }
+  .feed-fallback {
+    min-height: 254px;
+    text-align: center;
+  }
+  @media (max-width: 1023px) {
+    .channel-list {
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .channel-list button {
+      gap: 6px;
+      font-size: 0.81rem;
+    }
+    .post-grid {
+      grid-template-columns: 1.12fr 1fr;
+      gap: 24px;
+    }
+    .post-row .post-cover {
+      width: 29%;
+      aspect-ratio: 1.42;
+    }
+    .repo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) and (min-width: 768px) {
+    .bar nav {
+      gap: 15px;
+      left: 51%;
+    }
+    .bar nav a {
+      font-size: 0.85rem;
+    }
+    .channel-list button {
+      font-size: 0.77rem;
+      gap: 4px;
+    }
+  }
+  @media (max-width: 767px) {
+    .social {
+      display: flex;
+      flex-direction: column;
+    }
+    .social-heading {
+      display: contents;
+    }
+    .social-heading .line-link {
+      order: 1;
+      align-self: flex-start;
+      margin-top: 14px;
+    }
+    .social-heading h2 {
+      margin-bottom: 20px;
+      font-size: clamp(1.9rem, 7.8vw, 2.4rem);
+    }
+    .channel-list button {
+      flex: 1;
+      min-height: 48px;
+      justify-content: center;
+    }
+    .channel-list button svg {
+      width: 21px;
+      height: 21px;
+    }
+    .channel-list button span {
+      display: none;
+    }
+    .channel-list {
+      gap: 0;
+      margin-bottom: 18px;
+    }
+    .post-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 5px;
+    }
+    .post-lead {
+      min-height: 0;
+      aspect-ratio: 1.55;
+      padding: 20px;
+    }
+    .post-lead strong {
+      font-size: clamp(1.55rem, 6.4vw, 2rem);
+    }
+    .post-row {
+      min-height: 0;
+      padding: 15px 0;
+    }
+    .post-row .post-cover {
+      width: clamp(86px, 28vw, 135px);
+      aspect-ratio: 1.55;
+    }
+    .post-row strong {
+      font-size: 1.07rem;
+    }
+    .creator {
+      padding-top: 24px;
+    }
+    .feed-caption {
+      gap: 8px;
+    }
+    .repo-grid a {
+      padding: 16px;
+    }
+    .post-network {
+      font-size: 0.69rem;
+    }
+    .activity-grid i {
+      aspect-ratio: 0.95;
+      border-radius: 1px;
+    }
+  }
+  @media (max-width: 559px) {
+    .repo-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .repo-grid a {
+      gap: 12px;
+    }
+    .post-lead .post-action {
+      width: 44px;
+    }
+    .post-network span {
+      display: none;
+    }
+    .social-heading .line-link {
+      font-size: 0.8rem;
+    }
+  }
+}

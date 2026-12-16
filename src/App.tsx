@@ -3,6 +3,7 @@ import { Header, Intro } from './components/Intro'
 import Projects from './components/Projects'
 import Engineering from './components/Engineering'
 import { Studio, Footer } from './components/Studio'
+import Social from './components/Social'
 import Contact from './components/Contact'
 import { useMotion } from './useMotion'
 
@@ -42,7 +43,8 @@ export default function App() {
         <Intro />
         <Projects archiveOpen={landing === 'work'} />
         <Engineering />
-        <Studio showMedia={landing === 'social' || location.hash === '#social'} />
+        <Social />
+        <Studio />
         <Contact />
       </main>
       <Footer />

@@ -1,6 +1,7 @@
 @import './styles/intro.css';
 @import './styles/work.css';
 @import './styles/studio.css';
+@import './styles/social.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
