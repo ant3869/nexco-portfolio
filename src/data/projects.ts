@@ -1,191 +1,203 @@
-// Shared project catalog — used by the Projects page and the home Featured Work strip.
+export const categories = ['All', 'AI systems', 'Software', 'Automation', 'Hardware'] as const
+export type Filter = (typeof categories)[number]
+
 export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  image?: string;
-  tech: string[];
-  demoUrl?: string;
-  demoLabel?: string;
-  repoUrl?: string;
-  galleryUrl?: string;
-  metrics?: string;
-  type: string;
+  id: string
+  title: string
+  category: Exclude<Filter, 'All'>
+  description: string
+  detail?: string
+  tech: string[]
+  image?: string
+  repoUrl?: string
+  demoUrl?: string
+  demoLabel?: string
+  internal?: boolean
 }
 
-// Project data
 export const projects: Project[] = [
   {
     id: 'autoservice',
     title: 'AutoService',
+    category: 'Automation',
     description:
-      'IT support automation platform that streamlines IMS-to-ServiceNow workflows: queue triage, incident creation, form fill, timer tracking, resolution notes, and closure — with device discovery across CM Search, JAMF, and AirWatch.',
+      'Triage IT support queues, create ServiceNow incidents and draft resolution notes in one workflow.',
+    detail:
+      'Selenium handles repeated form entries. Local models suggest knowledge articles and draft notes for technicians to review.',
     tech: ['React', 'TypeScript', 'Flask', 'Selenium', 'ServiceNow', 'Ollama'],
-    metrics:
-      'LLM-assisted resolution notes, KB article suggestions, smart templates, and configurable local AI backends. Walmart internal.',
-    type: 'featured',
+    internal: true,
   },
   {
     id: 'nexta',
     title: 'Nexta-UI',
+    category: 'Software',
     description:
-      'Nexta-UI is a modern UI component library built with React and TypeScript. It provides a set of reusable and customizable UI components designed to help developers build beautiful and responsive web applications efficiently.',
-    image: 'images/nexta.png',
-    tech: ['Typescript', 'React', 'Node.js', 'Tailwind', 'Theme', 'Frontend', 'Component Library'],
-    demoUrl: 'https://nexta.anthon3869.workers.dev/',
+      'A React component library for building responsive interfaces with a consistent theme.',
+    tech: [
+      'TypeScript',
+      'React',
+      'Node.js',
+      'Tailwind CSS',
+      'Theme',
+      'Frontend',
+      'Component Library',
+    ],
+    image: '/images/nexta.png',
     repoUrl: 'https://github.com/ant3869/Nexta-UI/tree/main',
-    metrics:
-      'Professional and elegant for a more modern component look and design.',
-    type: 'featured',
+    demoUrl: 'https://nexta.anthon3869.workers.dev/',
   },
   {
     id: 'proton-pack',
     title: 'Proton Pack Replica',
-    description:
-      'It\'s a proton pack.',
-    image: 'images/pack3.jpg',
+    category: 'Hardware',
+    description: 'An Arduino-powered prop with lights, vibration, smoke and sound.',
+    detail: 'The pack also runs game modes with simulated overheating and overload sequences.',
     tech: ['Prop Replica', 'Arduino', 'Electronics'],
-    metrics:
-      'Full working lights, vibration motors, smoke machine, video game modes, sound tracks, overheating and overload functions.',
-    type: 'featured',
+    image: '/images/pack3.jpg',
   },
   {
     id: 'llm-frontend',
-    title: 'LLM Manager (frontend)',
-    description:
-      'A custom built all-in-one for your open source LLM needs. Chat, tune, benchmark -- all in a easy to use framework.',
-    image: 'images/llm1.png',
-    tech: ['Typescript', 'Python', 'Vite', 'TailwindCSS', "React", "Node.Js"],
-    metrics:
-      'Ease-of-use and approachability at a higher level than any other open source solution of its kind.',
-    type: 'featured',
+    title: 'LLM Manager',
+    category: 'AI systems',
+    description: 'Chat with open models, tune them and compare benchmarks from one interface.',
+    tech: ['TypeScript', 'Python', 'Vite', 'Tailwind CSS', 'React', 'Node.js'],
+    image: '/images/llm1.png',
   },
   {
     id: 'dev-dashboard',
     title: 'Technician Metrics Dashboard',
+    category: 'Software',
     description:
-      'CSV powered analytics dashboard for monitoring developer productivity, build health, and project progress.',
-    image: 'images/dashboard1.png',
-    tech: ['React', 'Typescript', 'Node.js', 'Vite', 'TailwindCSS', 'Recharts'],
+      'Turn CSV exports into interactive charts for tracking productivity, build health and project progress.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Vite', 'Tailwind CSS', 'Recharts'],
+    image: '/images/dashboard1.png',
     demoUrl: 'https://classy-melomakarona-ddc438.netlify.app',
-    type: 'ui',
   },
   {
     id: 'tailwind-showcase',
     title: 'Tailwind UI Showcase',
-    description:
-      'Popular Tailwind CSS-based UI libraries with interactive dashboard examples.',
-    image: 'images/showcase1.png',
-    tech: ['React', 'Typescript', 'Node.js', 'Vite', 'TailwindCSS', 'Recharts'],
-    demoUrl: 'https://classy-melomakarona-ddc438.netlify.app',
+    category: 'Software',
+    description: 'Compare Tailwind component libraries using interactive dashboard examples.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Vite', 'Tailwind CSS', 'Recharts'],
+    image: '/images/showcase1.png',
     repoUrl: 'https://github.com/ant3869/tailwind-ui-showcase/tree/main',
-    type: 'ui',
+    demoUrl: 'https://classy-melomakarona-ddc438.netlify.app',
   },
   {
     id: 'proton-pack-2',
     title: 'Proton Pack (Ghostbusters II)',
+    category: 'Hardware',
     description:
-      'Proton Pack prop replica from the movie Ghostbusters.',
-    image: 'images/pack1.jpg',
-    tech: ['Microcontrollers', 'Electronics', '3d Printing'],
-    type: 'prop',
+      'A second-film proton pack replica built with microcontrollers and 3D-printed parts.',
+    tech: ['Microcontrollers', 'Electronics', '3D printing'],
+    image: '/images/pack1.jpg',
   },
   {
     id: 'pke-meter',
-    title: 'PKE Meter Replica with EMF Detection',
-    description:
-      'P.K.E. Meter replica from the Ghostbusters movies, integrating modern electronics to simulate its behavior based on electromagnetic field (EMF) detection.',
-    image: 'images/pke1.png',
-    tech: ['Microcontroller', 'C++', 'Python', 'Arduino', 'Prop', '3d Printing'],
+    title: 'PKE Meter',
+    category: 'Hardware',
+    description: 'A working Ghostbusters prop that reacts to magnetic fields.',
+    detail: 'A Teensy 4.0 translates sensor readings into light, sound and movement.',
+    tech: ['Teensy 4.0', 'C++', 'Arduino', '3D printing'],
+    image: '/images/pke1.png',
+    repoUrl: 'https://github.com/ant3869/PKE-EMF-Meter-Teensy-4.0',
     demoUrl:
       'https://www.tiktok.com/@nexcomedia/video/7345535167726947630?is_from_webapp=1&sender_device=pc&web_id=7505664205899761198',
     demoLabel: 'Video',
-    repoUrl: 'https://github.com/ant3869/PKE-EMF-Meter-Teensy-4.0',
-    type: 'prop',
   },
   {
     id: 'ghost-trap',
     title: 'Ghost Trap (Ghostbusters II)',
-    description:
-    'Ghost Trap prop replica from the movie Ghostbusters.',
-    image: 'images/trap1.jpg',
-    tech: ['Microcontroller', 'C++', 'Arduino', 'Prop', '3d Printing'],
-    type: 'prop',
+    category: 'Hardware',
+    description: 'A 3D-printed prop replica with custom Arduino electronics.',
+    tech: ['Microcontroller', 'C++', 'Arduino', 'Prop', '3D printing'],
+    image: '/images/trap1.jpg',
   },
   {
     id: 'llm-finetune-platform',
     title: 'LLM Fine-Tune Platform',
-    description:
-      'A user-friendly platform for fine-tuning local LLMs on consumer hardware (8GB GPU) using QLoRA. Built for IT automation, ServiceNow training data, and knowledge extraction from books and PDFs.',
-    image: 'images/llm-finetune.jpg',
+    category: 'AI systems',
+    description: 'Fine-tune local models on a consumer GPU with QLoRA.',
+    detail:
+      'Designed for 8 GB of VRAM, with IT support templates and 25+ curated datasets for training.',
     tech: ['Python', 'QLoRA', 'HuggingFace', 'LLM', 'Fine-Tuning'],
+    image: '/images/llm-finetune.jpg',
     repoUrl: 'https://github.com/ant3869/llm-finetune-platform',
-    metrics:
-      'QLoRA training fits 7B–13B models in 8GB VRAM, with pre-built IT support templates and 25+ curated datasets.',
-    type: 'featured',
   },
   {
     id: 'mission-control',
     title: 'Mission Control',
-    description:
-      'A personal command-center dashboard for orchestrating AI agents, projects, hardware builds, spend, and day-to-day ops — all from a single pane of glass.',
-    image: 'images/mission-control.jpg',
-    tech: ['React', 'TypeScript', 'Tailwind', 'Express', 'AI Ops'],
+    category: 'AI systems',
+    description: 'Manage AI agents, approvals and project tasks in one dashboard.',
+    detail:
+      'Review agent requests, track spending and move tasks across a Kanban board without leaving the workspace.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'AI Ops'],
+    image: '/images/mission-control.jpg',
     repoUrl: 'https://github.com/ant3869/mission-control',
-    metrics:
-      'Command palette, kanban tasks, agent approvals, spend tracking, calendar sync, and chat history in one dashboard.',
-    type: 'auto',
   },
   {
     id: 'agentic-workflow',
     title: 'Agentic Workflow',
+    category: 'AI systems',
     description:
-      'A portable operating model for AI-assisted software delivery — a shared contract for planning, implementation, debugging, review, and durable memory across Copilot, MCP-enabled IDEs, and CLI coding agents.',
+      'A shared workflow for planning, debugging and reviewing code across AI assistants.',
+    detail:
+      'A versioned manifest, templates and a dependency-free CLI keep the same instructions available in editors and terminals.',
     tech: ['AI Agents', 'MCP', 'Copilot', 'CLI', 'Workflow'],
     repoUrl: 'https://github.com/ant3869/AgenticWorkflow',
-    metrics:
-      'Versioned workflow manifest, specialist prompts, instruction templates, and a dependency-free CLI with CI validation.',
-    type: 'auto',
   },
   {
     id: 'auraclean',
     title: 'AuraClean',
-    description:
-      'Windows system utility: clean junk, boost RAM, scan threats, manage startups, shred files, and analyze storage — built with .NET 8 and WPF, wrapped in a sleek dark UI.',
-    image: 'images/auraclean.png',
+    category: 'Software',
+    description: 'Inspect storage and clean up Windows clutter.',
+    detail: 'Scan 15 categories of junk, review uninstall leftovers and manage startup apps.',
     tech: ['C#', '.NET 8', 'WPF', 'Windows'],
+    image: '/images/auraclean.png',
     repoUrl: 'https://github.com/ant3869/AuraClean',
-    metrics:
-      'Scans 15 junk categories, deep uninstall with leftover scanning, RAM trimming via native Windows APIs.',
-    type: 'auto',
   },
   {
     id: 'teensy-magnetometer',
     title: 'Teensy Prop Shield Magnetometer',
-    description:
-      'Magnetometer sensing on the Teensy Prop Shield — the groundwork behind the PKE meter\'s EMF detection.',
+    category: 'Hardware',
+    description: 'A magnetic field sensing experiment that informed the PKE meter build.',
     tech: ['Teensy', 'C++', 'Sensors', 'Electronics'],
     repoUrl: 'https://github.com/ant3869/Teensy_Prop_Shield_Magnetometer',
-    type: 'arduino',
   },
   {
     id: 'supportops-workbench',
     title: 'SupportOps Workbench',
-    description:
-      'A local web console for endpoint support that puts trusted PowerShell diagnostics, fixes, app deploys, and remote machine actions behind safe UI buttons — with live output streaming and YubiKey credential brokerage.',
+    category: 'Automation',
+    description: 'Run PowerShell diagnostics and endpoint repairs from a local web console.',
+    detail:
+      'Technicians can review live output, check Active Directory and inspect Windows endpoints with YubiKey authentication.',
     tech: ['Python', 'FastAPI', 'HTMX', 'PowerShell', 'WinRM', 'SSE'],
-    metrics:
-      'Covers Windows Update, AD checks/unlocks, network resets, SFC/DISM, Teams/Outlook/print repairs, and BitLocker/cert inventory. Walmart internal.',
-    type: 'auto',
+    internal: true,
   },
   {
     id: 'code-puppy-gui',
     title: 'Code Puppy GUI',
+    category: 'AI systems',
     description:
-      'A private localhost web GUI for an AI coding-agent runtime — chat, sessions, agents, models, memory, skills, MCP, and tools without requiring slash commands.',
+      'A local interface for coding agents, chat history, model selection and tool approvals.',
+    detail:
+      'Review tool calls, confirm risky actions and export transcripts with sensitive values masked.',
     tech: ['Python', 'FastAPI', 'AI Agents', 'Local-First'],
-    metrics:
-      'Visual status cards for tool calls, transcript export, secret masking, and risky-action confirmations. Walmart internal.',
-    type: 'auto',
+    internal: true,
   },
-];
+]
+
+export function findProjects(query: string, category: Filter) {
+  const terms = query.toLowerCase().trim().split(/\s+/)
+  return projects.filter((p) => {
+    if (category !== 'All' && p.category !== category) return false
+    const text = [p.title, p.category, p.description, p.detail, ...p.tech].join(' ').toLowerCase()
+    return terms.every((term) => text.includes(term))
+  })
+}
+
+export function byId(id: string) {
+  const project = projects.find((p) => p.id === id)
+  if (!project) throw new Error(`Unknown project ${id}`)
+  return project
+}

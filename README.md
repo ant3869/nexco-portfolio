@@ -1,43 +1,48 @@
-# Nexco Portfolio
+# Nexco Media
 
-Hey there! I'm Anthony "Ant" Clark and this repo holds the code behind my personal corner of the web. It's not a starter template or a polished library—just the playground where I experiment and share what I'm up to.
+Anthony Clark’s portfolio of developer tools, local AI systems, IT automation and electronics. The site runs on React 18, TypeScript, Vite and Tailwind CSS. The two API routes run as Cloudflare Pages Functions.
 
-![Portfolio Screenshot](public/images/portfolio-screenshot.png)
+## Local development
 
-## What You'll Find
+Use Node.js 22.18 or later. Run these commands from the project root.
 
-Most of the features began as weekend curiosities. The hero section cycles through my various roles, projects load dynamically with tabs and badges, and the contact form funnels messages through Formspree. I also keep a set of dev tools and a live stock ticker on the dashboard just because I can.
-
-## Running Locally (If You Really Want To)
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Then visit [http://localhost:5173](http://localhost:5173). It's mainly built for me, but you're welcome to poke around.
+The dev server serves the frontend. To check the optimized build, run the following commands.
 
-To build a production bundle:
-
-```bash
-npm run build
-```
-
-```bash
+```sh
+npm run lint
 npm test
+npm run build
+npm run preview
 ```
 
-## Directory Peek
+The build type-checks the client, functions and tests before bundling. Biome checks the source and Node’s test runner executes the TypeScript tests. Vite alone does not run Pages Functions. For full-stack development, build first, put local secrets in an untracked `.dev.vars` file and run `npx wrangler pages dev dist` from this directory.
 
-```
-src/
-  components/   UI pieces and page sections
-  hooks/        Theme and toast utilities
-  api/          Mock data for charts and widgets
-  utils/        Helpers and small functions
-public/         Images and static files
-```
+## Cloudflare Pages
 
-## Reach Out
+Use the repository root, build command `npm run build`, output directory `dist` and a compatible Node version such as 24. Keep `functions/` at the root when deploying. Uploading only the contents of `dist` omits both API routes.
 
-If something here sparks a question, feel free to open an issue or reach me at [anthon3869@gmail.com](mailto:anthon3869@gmail.com).
+| Setting | Use |
+| --- | --- |
+| `RESEND_API_KEY` | Secret for the existing email service. Without it POST /api/contact returns 503 and the user can open an email draft. |
+| `CONTACT_FROM` | Optional sender. Use a verified Resend sender for production. The original onboarding sender remains the fallback. |
+| `CONTACT_EMAIL` | Optional recipient. The default is Anthony’s address in the original portfolio. |
+| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | Optional OAuth credentials for the existing Reddit proxy. |
+
+Keep service keys out of client variables and source control. The contact function accepts JSON with `name`, `email`, `subject` and `message`. It validates the submitted origin and fields, then forwards the message with the visitor as reply-to. The UI only shows success after a positive JSON response. Test delivery to the intended mailbox after configuring the production environment. No test sends a real message.
+
+The existing GET /api/reddit route supports the user and technology feeds. Its cache lasts 10 minutes. The homepage makes no feed calls. Opening a public project requests that repository’s GitHub stars, forks and last push. Source links and screenshots are usable if GitHub refuses or limits the request.
+
+## Editing the site
+
+- Edit the searchable catalog in `src/data/projects.ts`. Pick the four featured IDs and icons in `src/components/Projects.tsx`. Keep internal projects link-free.
+- Update the social links, videos, artwork and résumé link in `src/components/Studio.tsx`. The original files live under `public/`.
+- The field geometry and renderer live in `src/visual/`. The design uses WebGL point sprites with a 2D fallback. Animation pauses offscreen, starts paused under reduced motion and can be toggled manually.
+- Change the site palette in `tailwind.config.js` and `src/index.css`. Section styles are in `src/styles/`. Font files and their licenses are in `src/fonts/`.
+- Legacy URLs /projects, /about, /social and /contact lead to the corresponding archive, bio, artwork or contact section. The root URL is canonical.
+
+See [DESIGN.md](./DESIGN.md) for the audit, copy decisions and QA notes.
