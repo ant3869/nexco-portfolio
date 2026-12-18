@@ -1,0 +1,26 @@
+name: Check project pages
+on:
+  push:
+    branches:
+      - qa/verify-project-pages
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+        if: always()
+      - run: npm run lint
+        if: always()
+      - run: npx --no-install vite build
+        if: always()
