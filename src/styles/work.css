@@ -28,7 +28,7 @@
     letter-spacing: -0.035em;
     transition: color 0.2s;
   }
-  .work-index h3 img {
+  .work-index :where(h3) img {
     width: 58px;
     height: 40px;
     object-fit: cover;
@@ -37,7 +37,7 @@
     opacity: 0.7;
     transition: opacity 0.22s;
   }
-  .work-index h3 button:is(:hover, [aria-expanded="true"]) img {
+  .work-index :where(h3 button:is(:hover, [aria-expanded="true"])) img {
     opacity: 1;
   }
   .tag {
@@ -168,7 +168,7 @@
       font-size: clamp(0.72rem, 3.35vw, 0.88rem);
       gap: 4px;
     }
-    .work-index h3 img {
+    .work-index :where(h3) img {
       width: 44px;
       height: 32px;
     }
