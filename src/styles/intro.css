@@ -320,16 +320,19 @@
       min-height: 85px;
     }
     .news-name {
+      grid-area: 1 / 1;
+      z-index: 1;
       font-size: 0.64rem;
       letter-spacing: 0.075em;
       padding-right: 10px;
     }
     .headline {
-      display: contents;
-    }
-    :where(.headline:focus-visible) span:last-child {
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
+      display: grid;
+      grid-area: 1 / 1 / 3 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      align-self: stretch;
+      gap: inherit;
     }
     .news .headline span:last-child {
       grid-column: 1 / -1;
@@ -348,11 +351,13 @@
       padding-block: 0;
     }
     .byline {
+      grid-area: 1 / 2;
       font-size: 0.65rem;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .news-controls {
+      z-index: 1;
       grid-column: 3;
       grid-row: 1;
       margin-right: -9px;
