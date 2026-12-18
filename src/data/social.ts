@@ -53,7 +53,7 @@ function reel(id: string, title: string, image?: string): Post {
     url: `https://www.instagram.com/nexcomedia/reel/${id}/`,
   }
 }
-const pack = reel('DPhFv8QDkUl', 'Proton pack in action', '/images/pack1.jpg')
+export const pack = reel('DPhFv8QDkUl', 'Proton pack in action', '/images/pack1.jpg')
 const test = reel('DGIiKWEoYkj', 'PKE meter field test', '/images/pke1.png')
 const wiring: Post = { ...reel('C2V8YiFu9du', 'Inside the PKE meter'), icon: 'circuit' }
 const tinyTV: Post = { ...reel('DSNoFnAjtMe', 'My YouTube channel on a tiny TV'), icon: 'tv' }
@@ -121,7 +121,7 @@ const titleArt: Post = {
   image: '/images/art-3.jpg',
   artwork: true,
 }
-const props: Post = {
+export const props: Post = {
   title: 'Proton pack & ghost trap',
   network: 'DeviantArt',
   kind: 'Photography',

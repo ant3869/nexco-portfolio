@@ -1,0 +1,185 @@
+@layer components {
+  .engineering {
+    background: #10191d;
+    margin-top: clamp(56px, 6vw, 98px);
+    padding-block: clamp(42px, 5vw, 78px);
+  }
+  .bench-top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: clamp(24px, 3vw, 44px);
+  }
+  .build-selector {
+    display: flex;
+    gap: clamp(16px, 2vw, 30px);
+    min-width: 0;
+  }
+  .build-selector button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #354247;
+    color: #becad0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: border-color 0.24s, color 0.24s;
+  }
+  .build-selector img {
+    width: clamp(52px, 5.3vw, 76px);
+    aspect-ratio: 1.4;
+    height: auto;
+    object-fit: cover;
+  }
+  .build-selector img[src*="pke1"] {
+    object-position: 50% 15%;
+  }
+  .build-selector button:hover {
+    border-color: #aebfc3;
+    color: white;
+  }
+  .build-selector [aria-pressed="true"] {
+    color: var(--cyan);
+    border-color: currentColor;
+  }
+  .study {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 52% minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 82px);
+  }
+  .study-photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    background: #07080b;
+    overflow: hidden;
+    animation: show-media 0.44s cubic-bezier(0.2, 0.74, 0.2, 1) both;
+  }
+  .study-photo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-pin {
+    width: 46px;
+    height: 46px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+  }
+  .photo-pin span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font: 0.8rem "JetBrains Mono", monospace;
+    color: white;
+    background: #071015;
+    border: 1px solid #ffffffcf;
+    transition: transform 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .photo-pin[aria-pressed="true"] span {
+    color: #031115;
+    background: var(--cyan);
+    border-color: var(--cyan);
+    outline: 1px solid #071015;
+    outline-offset: 2px;
+  }
+  .photo-pin:is(:hover, :focus-visible) span {
+    transform: scale(1.12);
+  }
+  .study-copy {
+    animation: tick-in 0.3s both;
+  }
+  .study-copy h3 {
+    font-size: clamp(1.6rem, 2.45vw, 2.15rem);
+    margin-bottom: 12px;
+  }
+  .build-notes {
+    margin: 24px 0 18px;
+    border-bottom: 1px solid #ffffff26;
+  }
+  .build-note {
+    border-top: 1px solid #ffffff26;
+  }
+  .build-note button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 17px;
+    font-size: clamp(1.04rem, 1.45vw, 1.22rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    padding: 15px 0;
+    text-align: left;
+  }
+  .build-note span {
+    font: 0.8rem "JetBrains Mono", monospace;
+    color: #9baeb6;
+  }
+  .build-note svg {
+    margin-left: auto;
+  }
+  .build-note button:hover, .build-note [aria-expanded="true"] :is(span, svg) {
+    color: var(--cyan);
+  }
+  .build-note p {
+    margin: -4px 0 19px 33px;
+    font-size: 0.95rem;
+    animation: tick-in 0.25s both;
+  }
+  @media (max-width: 1023px) {
+    .study {
+      grid-template-columns: 46% minmax(0, 1fr);
+      gap: 28px;
+    }
+    .bench-top {
+      align-items: start;
+    }
+    .build-selector {
+      width: 100%;
+    }
+    .build-selector button {
+      flex: 1;
+    }
+    .build-selector img {
+      width: 68px;
+    }
+  }
+  @media (max-width: 767px) {
+    .study {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .build-selector {
+      gap: 12px;
+    }
+    .build-selector button {
+      flex: 1 1 0;
+      min-width: 0;
+      flex-direction: column;
+      align-items: start;
+      font-size: clamp(0.76rem, 3.45vw, 0.95rem);
+      padding-bottom: 9px;
+      gap: 7px;
+    }
+    .build-selector img {
+      width: 100%;
+      aspect-ratio: 1.9;
+      max-height: 110px;
+    }
+    .build-note p {
+      margin-left: 0;
+    }
+    .photo-pin span {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}

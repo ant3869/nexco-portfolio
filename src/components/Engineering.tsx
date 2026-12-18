@@ -1,87 +1,96 @@
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { byId } from '../data/projects'
+import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react'
+import { builds, initialBuild, type Build } from '../data/builds'
+import { projectUrl } from '../data/projects'
 
-const meter = byId('pke-meter')
-const stages = [
-  {
-    title: 'Sense',
-    text: 'An LIS3MDL magnetometer reads the magnetic field on three axes. The Teensy 4.0 samples those readings over I²C.',
-    caption: 'LIS3MDL · Magnetic field input',
-  },
-  {
-    title: 'Interpret',
-    text: 'At startup, the meter spends 13 seconds measuring its surroundings. That baseline gives the firmware a reference for changes in the field.',
-    caption: 'Teensy 4.0 · Baseline calibration',
-  },
-  {
-    title: 'Respond',
-    text: 'The reading drives the servo, LED sequence and sound effects. The LCD plots the signal and changes color as it crosses each threshold.',
-    caption: 'Output · Motion, light and sound',
-  },
-]
-
-export default function Engineering() {
+function BuildStudy({ build }: { build: Build }) {
   const [active, setActive] = useState(0)
+  const { project, name, notes, media } = build
   return (
-    <section
-      id="engineering"
-      className="engineering"
-      aria-labelledby="engineering-title"
-      data-reveal
-    >
-      <div className="shell breakdown">
-        <div>
-          <span className="label mb-3">Engineering</span>
-          <h2 id="engineering-title" className="section-heading">
-            Inside the PKE meter
-          </h2>
-          {stages.map(({ title, text }, i) => (
-            <div className="stage" key={title} data-active={i === active}>
+    <div className="study" id="build-study">
+      <figure className="study-photo">
+        <img src={project.image} alt={build.alt} loading="lazy" style={{ objectPosition: build.position }} />
+        {notes.map(({ title, x, y }, i) => (
+          <button
+            key={title}
+            type="button"
+            className="photo-pin"
+            style={{ left: `${x}%`, top: `${y}%` }}
+            onClick={() => setActive(i)}
+            aria-pressed={i === active}
+            aria-controls={`build-note-${i}`}
+            aria-label={`Inspect ${title}`}
+            title={title}
+          >
+            <span>0{i + 1}</span>
+          </button>
+        ))}
+      </figure>
+      <div className="study-copy">
+        <h3 aria-live="polite">{name}</h3>
+        <p>{build.description}</p>
+        <div className="build-notes">
+          {notes.map(({ title, text }, i) => (
+            <div key={title} className="build-note">
               <h4>
-                <button
-                  type="button"
-                  id={`stage-${i}`}
-                  aria-expanded={active === i}
-                  aria-disabled={active === i}
-                  aria-controls={`stage-panel-${i}`}
-                  onClick={() => setActive(i)}
-                >
-                  <span className="font-mono text-base">0{i + 1}</span>
+                <button type="button" aria-expanded={active === i} aria-disabled={active === i}
+                  aria-controls={`build-note-${i}`} onClick={() => setActive(i)}>
+                  <span>0{i + 1}</span>
                   {title}
-                  <ChevronDown className="ml-auto" size={19} />
+                  {active === i ? <Minus size={17} /> : <Plus size={17} />}
                 </button>
               </h4>
-              <section
-                id={`stage-panel-${i}`}
-                aria-labelledby={`stage-${i}`}
-                aria-hidden={i !== active}
-              >
-                <div>
-                  <p>{text}</p>
-                </div>
-              </section>
+              <p id={`build-note-${i}`} hidden={active !== i}>{text}</p>
             </div>
           ))}
         </div>
-        <div>
-          <figure className="meter" data-stage={active}>
-            <img
-              src={meter.image}
-              loading="lazy"
-              alt="PKE meter prototype wired to a breadboard, with the display and LEDs lit"
-            />
-            <figcaption key={active}>{stages[active].caption}</figcaption>
-          </figure>
-          <div className="flex gap-8 mt-4">
-            <a className="line-link" href={meter.repoUrl} target="_blank" rel="noreferrer">
+        <div className="project-actions">
+          <a href={media.url} className="line-link" target="_blank" rel="noreferrer">
+            {media.label} <ArrowUpRight size={16} />
+          </a>
+          {project.repoUrl ? (
+            <a className="line-link" href={project.repoUrl} target="_blank" rel="noreferrer">
               Source code <ArrowUpRight size={16} />
             </a>
-            <a className="line-link" href={meter.demoUrl} target="_blank" rel="noreferrer">
-              Watch demo <ArrowUpRight size={16} />
+          ) : (
+            <a href={projectUrl(project)} className="line-link">
+              Project details <ArrowRight size={16} />
             </a>
-          </div>
+          )}
         </div>
+      </div>
+    </div>
+  )
+}
+
+export default function Engineering() {
+  const [build, setBuild] = useState(() => initialBuild(new URLSearchParams(location.search).get('build')))
+  function select(next: Build) {
+    const url = new URL(location.href)
+    url.searchParams.set('build', next.project.id)
+    url.hash = 'engineering'
+    history.replaceState(history.state, '', url)
+    setBuild(next)
+  }
+  return (
+    <section id="engineering" className="engineering" aria-labelledby="engineering-title" data-reveal>
+      <div className="shell">
+        <div className="bench-top">
+          <div>
+            <span className="label mb-3">Engineering</span>
+            <h2 id="engineering-title">On the workbench</h2>
+          </div>
+          <fieldset className="build-selector" aria-label="Explore prop builds">
+            {builds.map((item) => (
+              <button type="button" key={item.project.id} aria-controls="build-study"
+                aria-pressed={item === build} onClick={() => select(item)}>
+                <img src={item.project.image} alt="" loading="lazy" width="68" height="48" />
+                {item.name}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+        <BuildStudy key={build.project.id} build={build} />
       </div>
     </section>
   )

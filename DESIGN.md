@@ -12,7 +12,9 @@ The header links directly to Anthony’s résumé PDF on all screen sizes. A sin
 
 The introduction identifies Anthony as a software engineer and prop builder. A frequency slider adjusts a two-dimensional signal simulation. One division represents one millisecond, with an amber marker at the center sample. The field is a visual demonstration and does not collect device data.
 
-The project index pairs a single project with its original artwork, technology list, details and repository. On phones the image opens beneath the selected project. The archive still supports text search, category filters and a full detail view. The engineering walkthrough follows the [PKE firmware](https://github.com/ant3869/PKE-EMF-Meter-Teensy-4.0/blob/main/pke_meter.ino) through sensing, 13 seconds of calibration and output. Six social profiles, the portrait, résumé and contact form follow.
+Selected work pairs a software thumbnail index with full previews. The dedicated [project index](https://nexcomedia.com/projects) has a searchable list and a sticky preview. On phones the preview opens directly below the selected row. The page transition keeps the header in place on browsers with cross-document view transitions and respects reduced motion.
+
+The workbench pairs the proton pack, ghost trap and PKE meter with numbered points on original photographs. Each point activates its corresponding build note. The PKE walkthrough follows the [PKE firmware](https://github.com/ant3869/PKE-EMF-Meter-Teensy-4.0/blob/main/pke_meter.ino) through sensing, 13 seconds of calibration and output. Six social profiles, the portrait, résumé and contact form follow.
 
 ## Visual system
 

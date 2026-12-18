@@ -1,5 +1,7 @@
 @import "./styles/intro.css";
 @import "./styles/work.css";
+@import "./styles/catalog.css";
+@import "./styles/engineering.css";
 @import "./styles/studio.css";
 @import "./styles/social.css";
 @tailwind base;

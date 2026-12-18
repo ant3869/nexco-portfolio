@@ -201,3 +201,9 @@ export function byId(id: string) {
   if (!project) throw new Error(`Unknown project ${id}`)
   return project
 }
+
+export const featured = ['auraclean', 'mission-control', 'llm-finetune-platform', 'nexta'].map(byId)
+
+export function projectUrl(project: Project) {
+  return `/projects?project=${encodeURIComponent(project.id)}`
+}

@@ -30,5 +30,8 @@ const inlineStyles: Plugin = {
 export default defineConfig({
   plugins: [react(), inlineStyles],
   optimizeDeps: { exclude: ['lucide-react'] },
-  build: { target: 'es2022' },
+  build: {
+    target: 'es2022',
+    rollupOptions: { input: ['index.html', 'projects.html'] },
+  },
 })

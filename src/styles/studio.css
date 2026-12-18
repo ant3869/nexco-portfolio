@@ -1,113 +1,4 @@
 @layer components {
-  .engineering {
-    background: #10191d;
-    margin-top: clamp(60px, 7vw, 110px);
-    padding-block: clamp(48px, 5.4vw, 84px);
-  }
-  .breakdown > div:last-child {
-    grid-area: 1 / 1;
-  }
-  .breakdown {
-    display: grid;
-    grid-template-columns: 0.97fr 1fr;
-    align-items: center;
-    gap: clamp(28px, 5vw, 84px);
-  }
-  .stage {
-    border-top: 1px solid #ffffff30;
-
-    transition:
-      border-color 0.3s,
-      background-color 0.3s;
-  }
-  .stage h4 button {
-    @apply font-display;
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    font-size: 1.4rem;
-    display: flex;
-    align-items: center;
-    text-align: left;
-    gap: 1.2rem;
-    width: 100%;
-    padding: 1rem 0;
-  }
-  .stage button span {
-    color: #9faabb;
-  }
-  .stage button svg {
-    transition: transform 0.3s;
-  }
-  .stage > section {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 0.38s cubic-bezier(0.2, 0.75, 0.32, 1),
-      opacity 0.26s;
-  }
-  .stage > section > div {
-    overflow: hidden;
-  }
-  .stage p {
-    font-size: 0.965rem;
-    padding: 0 0 1.5rem;
-  }
-  .stage:hover {
-    border-color: #ffffff55;
-  }
-  .stage[data-active="true"] {
-    border-color: #00f0ff9e;
-  }
-  .stage[data-active="true"] button {
-    cursor: default;
-  }
-  .stage[data-active="true"] span,
-  .stage[data-active="true"] svg {
-    color: var(--cyan);
-  }
-  .stage[data-active="true"] svg {
-    transform: rotate(180deg);
-  }
-  .stage[data-active="true"] > section {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-  .meter {
-    position: relative;
-    overflow: hidden;
-    height: clamp(360px, 32vw, 486px);
-    background: #0d1017;
-    border: 1px solid var(--rule);
-  }
-  .meter img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 13%;
-    transition: transform 0.6s cubic-bezier(0.25, 0.75, 0.3, 1);
-  }
-  .meter[data-stage="1"] img {
-    transform: scale(1.38) translate(12%, -12%);
-  }
-  .meter[data-stage="2"] img {
-    transform: scale(1.45) translate(-7%, -7%);
-  }
-  .meter figcaption {
-    position: absolute;
-    z-index: 1;
-    bottom: 0;
-    left: 0;
-    padding: 12px 16px;
-    background: #10191d;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font:
-      0.78rem "JetBrains Mono",
-      monospace;
-    animation: appear 0.4s both;
-  }
   .studio {
     border-block: 1px solid #ffffff19;
     padding-block: clamp(36px, 4vw, 68px) 0;
@@ -206,9 +97,6 @@
     color: var(--cyan);
   }
   @media (max-width: 1023px) {
-    .breakdown {
-      grid-template-columns: 1fr 1fr;
-    }
     .contact {
       grid-template-columns: 42% 58%;
     }
@@ -224,20 +112,9 @@
     }
   }
   @media (max-width: 767px) {
-    .breakdown > div:last-child {
-      grid-area: auto;
-    }
-    .breakdown,
     .contact {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
-    }
-    .meter {
-      height: clamp(235px, 66vw, 350px);
-    }
-    .meter figcaption {
-      font-size: 0.68rem;
-      gap: 7px;
     }
     .studio-row {
       grid-template-columns: auto 1fr;
@@ -256,13 +133,6 @@
     }
     .studio h2 {
       font-size: clamp(1.48rem, 6.8vw, 2rem);
-    }
-    .stage h4 button {
-      padding: 0.85rem 0;
-      font-size: 1.28rem;
-    }
-    .stage p {
-      padding: 0 0 1.1rem;
     }
     .contact > div:first-child p {
       max-width: 21em;

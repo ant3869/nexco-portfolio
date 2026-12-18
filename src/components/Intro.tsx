@@ -8,14 +8,14 @@ const links = ['Work', 'Engineering', 'Social', 'Studio', 'Contact']
 
 export function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="Nexco Media home">
+    <a className="brand" href={location.pathname.startsWith('/projects') ? '/' : '#top'} aria-label="Nexco Media home">
       <img src="/images/logo-mark.png" width="42" height="42" alt="" />
       Nexco Media
     </a>
   )
 }
 
-export function Header() {
+export function Header({ catalog }: { catalog: boolean }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const toggle = useRef<HTMLButtonElement>(null)
@@ -24,7 +24,7 @@ export function Header() {
     const sections = [...document.querySelectorAll('main > section[id]')]
     function update() {
       const current = sections.filter((s) => s.getBoundingClientRect().top <= 130).at(-1)
-      setActive(current?.id ?? '')
+      setActive(catalog ? 'work' : current?.id ?? '')
     }
     function outside(e: Event) {
       if (!header.current?.contains(e.target as Node)) setOpen(false)
@@ -51,7 +51,7 @@ export function Header() {
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('focusin', outside)
     }
-  }, [])
+  }, [catalog])
   return (
     <header ref={header}>
       <div className="shell bar">
@@ -80,7 +80,7 @@ export function Header() {
           {links.map((label) => (
             <a
               key={label}
-              href={`#${label.toLowerCase()}`}
+              href={`${catalog ? '/' : ''}#${label.toLowerCase()}`}
               aria-current={active === label.toLowerCase() ? 'location' : undefined}
             >
               {label}

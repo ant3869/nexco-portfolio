@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Header, Intro } from './components/Intro'
 import News from './components/News'
+import ProjectIndex from './components/ProjectIndex'
 import Projects from './components/Projects'
 import Engineering from './components/Engineering'
 import { Studio, Footer } from './components/Studio'
@@ -11,11 +12,11 @@ import { useMotion } from './useMotion'
 const route = location.protocol === 'file:' ? '/' : location.pathname.replace(/\/+$/, '') || '/'
 const legacy = new Map([
   ['/about', 'studio'],
-  ['/projects', 'work'],
   ['/contact', 'contact'],
   ['/social', 'social'],
 ])
 const landing = legacy.get(route)
+const catalog = route === '/projects' || route === '/projects.html'
 
 export default function App() {
   useMotion()
@@ -25,7 +26,7 @@ export default function App() {
     if (landing) history.replaceState(null, '', `/${location.search}#${anchor}`)
     document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' })
   }, [])
-  if (route !== '/' && !landing)
+  if (route !== '/' && !landing && !catalog)
     return (
       <main className="shell py-32 space-y-8">
         <h1 className="text-3xl">Page not found</h1>
@@ -39,15 +40,19 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <Header />
+      <Header catalog={catalog} />
       <main id="main">
-        <News />
-        <Intro />
-        <Projects archiveOpen={landing === 'work'} />
-        <Engineering />
-        <Social />
-        <Studio />
-        <Contact />
+        {catalog ? <ProjectIndex /> : (
+          <>
+            <News />
+            <Intro />
+            <Projects />
+            <Engineering />
+            <Social />
+            <Studio />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
     </div>

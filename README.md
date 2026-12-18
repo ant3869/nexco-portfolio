@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The build type-checks the client, functions and tests before bundling. Biome checks the source and Node’s test runner executes the TypeScript tests. Vite alone does not run Pages Functions. For full-stack development, build first, put local secrets in an untracked `.dev.vars` file and run `npx wrangler pages dev dist` from this directory.
+The build type-checks the client, functions and tests, then runs the suite before bundling both pages. Biome checks the source and Node’s test runner executes the TypeScript tests. Vite alone does not run Pages Functions. For full-stack development, build first, put local secrets in an untracked `.dev.vars` file and run `npx wrangler pages dev dist` from this directory.
 
 ## Cloudflare Pages
 
@@ -47,11 +47,11 @@ The featured view reads local media. Selecting a channel loads its feed. YouTube
 
 ## Editing the site
 
-- Edit the searchable catalog in `src/data/projects.ts`. Pick the four featured IDs in `src/components/Projects.tsx`. Keep internal projects link-free.
+- Edit the searchable catalog in `src/data/projects.ts`. The `featured` array selects the four software previews. Each build in `src/data/builds.ts` has notes and percentage coordinates for its markers within a 4:3 photo crop. Keep internal projects link-free.
 - Update the profiles, curated posts and saved repository counts in `src/data/social.ts`. The header and Studio section share the résumé URL in `src/components/Intro.tsx`. The original files live under `public/`.
 - The interactive signal display in `src/visual/` draws a simulated waveform on a 10 ms time axis. Motion stops when hidden, offscreen, or paused. Visitors who prefer reduced motion start with the waveform and headline rotation paused.
 - `GET /api/news` fetches Hacker News, DEV, The Verge, Spaceflight News and r/technology. A two-minute edge cache and client refresh interval limit load. Individual sources may cache for longer. If the feed fails, the ticker retains the last successful items or offers a direct link and retry.
 - Change the site palette in `tailwind.config.js` and `src/index.css`. Section styles are in `src/styles/`. Font files and their licenses are in `src/fonts/`.
-- Legacy URLs /projects, /about, /social and /contact lead to the corresponding archive, bio, social highlights or contact section. The root URL is canonical.
+- Vite builds `index.html` and `projects.html`. Cloudflare Pages serves the project index at `/projects`. The URL preserves the search, category and selected project. Legacy URLs /about, /social and /contact lead to their homepage sections.
 
 See [DESIGN.md](./DESIGN.md) for the audit, copy decisions and QA notes.
