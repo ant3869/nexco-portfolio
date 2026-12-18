@@ -11,6 +11,15 @@ type Row = Record<string, unknown>
 const isRow = (v: unknown): v is Row => !!v && typeof v === 'object'
 const rows = (v: unknown): Row[] => (Array.isArray(v) ? v.filter(isRow) : [])
 
+const forumPrompt = /^(?:ask|show|launch|tell|thank|poll)\s+hn\b/i
+const explicit =
+  /\b(?:(?:bull|horse|bat)?shit(?:ty|s|ting)?|(?:mother)?fuck(?:ing|ed|er|ers|s)?|assholes?|nsfw|porn(?:ography)?)\b/i
+
+export function isHeadline(title: string) {
+  const text = title.normalize('NFKC').trim()
+  return text.length > 0 && text.length <= 250 && !forumPrompt.test(text) && !explicit.test(text)
+}
+
 function collect(
   source: string,
   articles: Row[],
@@ -28,8 +37,7 @@ function collect(
       if (target.protocol !== 'https:' || target.username || target.password) return []
       const title = article.title.replace(/\s+/g, ' ').trim()
       if (
-        !title ||
-        title.length > 250 ||
+        !isHeadline(title) ||
         !Number.isFinite(time) ||
         time > Date.now() ||
         time < Date.now() - 7 * 86400000
@@ -65,7 +73,7 @@ async function json(url: string): Promise<unknown> {
 
 async function feeds(context: Context) {
   const hn = json(
-    'https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E20&hitsPerPage=10',
+    'https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E20&hitsPerPage=20',
   ).then((data) =>
     collect(
       'Hacker News',
@@ -131,7 +139,7 @@ async function feeds(context: Context) {
 
 export async function onRequestGet(context: Context) {
   const cache = (caches as CacheStorage & { default: Cache }).default
-  const key = new Request(new URL('/api/news', context.request.url))
+  const key = new Request(new URL('/api/news?format=2', context.request.url))
   const cached = await cache.match(key)
   if (cached) return cached
   const stories = await feeds(context)

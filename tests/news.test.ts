@@ -1,7 +1,20 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { onRequestGet } from '../functions/api/news.ts'
+import { isHeadline, onRequestGet } from '../functions/api/news.ts'
+
+test('the public ticker excludes forum prompts and explicit headlines', () => {
+  for (const title of [
+    'Show HN: My app',
+    '  ask HN: Advice',
+    'Everything is shit now',
+    'NSFW video',
+    'ＳＨＩＴ',
+  ]) {
+    assert.equal(isHeadline(title), false)
+  }
+  assert.ok(isHeadline('New tools show how microcontrollers process sound'))
+})
 
 test('the original public résumé is a PDF', () => {
   const file = readFileSync('public/docs/Anthony_Clark_Resume.pdf')
