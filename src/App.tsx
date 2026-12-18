@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { Header, Intro } from './components/Intro'
+import News from './components/News'
 import Projects from './components/Projects'
 import Engineering from './components/Engineering'
 import { Studio, Footer } from './components/Studio'
@@ -27,7 +28,7 @@ export default function App() {
   if (route !== '/' && !landing)
     return (
       <main className="shell py-32 space-y-8">
-        <h1 className="text-5xl">Page not found</h1>
+        <h1 className="text-3xl">Page not found</h1>
         <a className="btn primary" href="/">
           Back to Nexco Media
         </a>
@@ -40,6 +41,7 @@ export default function App() {
       </a>
       <Header />
       <main id="main">
+        <News />
         <Intro />
         <Projects archiveOpen={landing === 'work'} />
         <Engineering />

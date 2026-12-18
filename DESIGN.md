@@ -6,37 +6,21 @@ The source was [ant3869/nexco-portfolio at d2ade01](https://github.com/ant3869/n
 
 The original full-screen introduction delayed the first project preview. The animated role, gradient shimmer and news ticker competed for attention. All three home cards took the visitor to the same page. On smaller screens the six category tabs could wrap into multiple rows. The Other tab was empty.
 
-## Design decisions
+## Current design
 
-The opening headline and particle study share the first viewport. Selected work starts immediately below. Open a card to see details or use the corner arrow to reach its source. The archive supports technology search and four subject filters. The engineering section follows one physical build through sensing, calibration and feedback. The studio section keeps the portrait, résumé and media close to the contact form.
+The header links directly to Anthony’s résumé PDF on all screen sizes. A single tech headline sits immediately below the navigation. Source, publication age and playback controls share one line where space permits. On phones the headline gets a line of its own. The ticker rotates through dated stories from the original sources. It has a manual mode and respects reduced motion.
 
-| Element | Treatment |
-| --- | --- |
-| Surfaces | #07080B, #0D1017 and #131722 with 8% white hairlines |
-| Focus | #00F0FF for controls and focus, electric blue point sprites, two gold markers |
-| Type | Space Grotesk headings, Inter text, JetBrains Mono metadata, all served locally |
-| Motion | Spring translation on buttons, pointer position on cards, observer-triggered reveals and three parametric fields |
-| Interaction | Native dialog, Escape and focus return, visible keyboard focus, reduced motion, mail draft fallback |
+The introduction identifies Anthony as a software engineer and prop builder. A frequency slider adjusts a two-dimensional signal simulation. One division represents one millisecond, with an amber marker at the center sample. The field is a visual demonstration and does not collect device data.
 
-## Copy changes
+The project index pairs a single project with its original artwork, technology list, details and repository. On phones the image opens beneath the selected project. The archive still supports text search, category filters and a full detail view. The engineering walkthrough follows the [PKE firmware](https://github.com/ant3869/PKE-EMF-Meter-Teensy-4.0/blob/main/pke_meter.ino) through sensing, 13 seconds of calibration and output. Six social profiles, the portrait, résumé and contact form follow.
 
-- Replaced the rotating job titles with “Software tools. AI systems.” and a short first-person description of the work.
-- Condensed each project to a specific task. Moved implementation detail into the project view and removed unsupported comparative claims. Internal tools retain the Walmart designation.
-- Replaced the long biography and inventory of skills with the studio introduction, résumé and [PKE firmware walkthrough](https://github.com/ant3869/PKE-EMF-Meter-Teensy-4.0/blob/main/pke_meter.ino). The firmware identifies the LIS3MDL sensor and a 13,000 ms calibration interval.
-- Replaced the global news ticker and social embeds with direct profiles, artwork and video links. Hard-coded popularity counts and response-time promises were dropped.
-- The Technician Metrics Dashboard and Tailwind UI Showcase share the same Netlify demo URL in the source catalog. Both original links are retained. Verify the intended destination before changing either.
+## Visual system
 
-## Visual review and validation
+- Obsidian, graphite and a distinct dark teal engineering section. Cyan marks actions and active selections. Amber ties the byline to the waveform sample.
+- Space Grotesk for body text and moderate-weight headings, with JetBrains Mono for measurements and metadata. Both are served locally.
+- Square edges, solid surfaces, separators and original project media. No decorative cards, floating objects, glass, gradient type or glow effects.
+- The contact form keeps visible labels, status feedback, clipboard support and an email fallback.
 
-The four design concepts established the layout. The delivered page uses original project assets, including the Mission Control emblem, the LLM artwork, the PKE prototype photo and Anthony’s own portrait. All visible controls and text are HTML. The field renders live, so shapes and particle positions vary with time and pointer movement.
+## Content notes
 
-| Review point | Result |
-| --- | --- |
-| Hero at 1586 × 992 | Compared the rendered browser capture and opening concept. Kept the headline, introduction, CTA order and navigation labels. Increased type and button sizes on wide screens. |
-| Artwork | Reduced overlap between points, adjusted additive blending and removed dark fringes. Verified the 2D fallback with WebGL disabled. |
-| Work | Used the requested asymmetric 7/5 and 5/7 grid. The source images replace invented dashboard examples and the archive count comes from the catalog. |
-| Navigation | Shortened the contact control at 320 px and restored focus after closing the project dialog. |
-| Engineering | Reframed the original portrait-format prototype photo to show the LCD, then changed the crop and caption with each stage. |
-| Contact | Kept visible labels and added an editable mail fallback. Confirmed errors keep the draft and a successful response clears it. |
-
-The built-in browser timed out on localhost. Playwright Chromium loaded the production files through local request interception and the separate HTML preview directly from disk. Checked widths of 320, 360, 390, 430, 640, 767, 768, 820, 1024, 1280, 1440, 1586 and 2560 CSS pixels. Exercised motion controls, mobile menu, archive filters, empty results, detail views, Escape, focus return, stage selection, media disclosure, legacy URLs and the contact flow. GitHub activity and mail responses were simulated during interaction tests. No deployment, live inbox delivery or external demo uptime check was performed.
+The studio introduction and contact invitation use first-person language. The project summaries describe specific tasks. Internal projects retain the Walmart designation and stay link-free. The Technician Metrics Dashboard and Tailwind UI Showcase shared one Netlify demo URL in the original catalog. Both links are retained.

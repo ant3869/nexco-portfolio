@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { ArrowUpRight, Check, Copy, Terminal } from 'lucide-react'
+import { ArrowUpRight, Check, Copy } from 'lucide-react'
 
 const address = 'anthon3869@gmail.com'
 
@@ -52,15 +52,10 @@ export default function Contact() {
   }
 
   return (
-    <section
-      className="shell contact grid-sheen"
-      id="contact"
-      aria-labelledby="contact-title"
-      data-reveal
-    >
+    <section className="shell contact" id="contact" aria-labelledby="contact-title" data-reveal>
       <div>
         <h2 id="contact-title">Get in touch</h2>
-        <p>Have a project in mind or a question about a build?</p>
+        <p>Tell me what you’re working on or ask me about a build.</p>
         <div className="flex gap-3 items-center">
           <a href={`mailto:${address}`} className="line-link font-mono" ref={email}>
             {address}
@@ -78,11 +73,7 @@ export default function Contact() {
           {copied}
         </div>
       </div>
-      <div className="panel">
-        <div className="terminal">
-          <Terminal className="text-neon" size={21} />
-          contact.ts
-        </div>
+      <div>
         <form
           onSubmit={send}
           onChange={() => {
@@ -117,7 +108,7 @@ export default function Contact() {
               Subject
               <input
                 name="subject"
-                placeholder="Project, inquiry, or build"
+                placeholder="What’s this about?"
                 required
                 maxLength={200}
                 pattern=".*\S.*"

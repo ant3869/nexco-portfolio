@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Github, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Menu, X } from 'lucide-react'
 import Field from './Field'
 
 export const github = 'https://github.com/ant3869'
-const links = ['Work', 'Engineering', 'Social', 'Studio']
+export const resume = '/docs/Anthony_Clark_Resume.pdf'
+const links = ['Work', 'Engineering', 'Social', 'Studio', 'Contact']
 
 export function Brand() {
   return (
@@ -55,8 +56,14 @@ export function Header() {
     <header ref={header}>
       <div className="shell bar">
         <Brand />
-        <a className="btn btn-sm ml-auto md:hidden" href="#contact">
-          Get in touch <ArrowUpRight size={17} />
+        <a
+          className="btn btn-sm ml-auto md:hidden"
+          href={resume}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Résumé (PDF)"
+        >
+          Résumé <ArrowUpRight size={16} />
         </a>
         <button
           type="button"
@@ -80,8 +87,14 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn btn-sm ml-auto hidden md:inline-flex" href="#contact" data-magnet>
-          Get in touch <ArrowUpRight size={17} />
+        <a
+          className="btn btn-sm hidden md:inline-flex"
+          href={resume}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Résumé (PDF)"
+        >
+          Résumé <ArrowUpRight size={16} />
         </a>
       </div>
     </header>
@@ -92,21 +105,22 @@ export function Intro() {
   return (
     <section className="shell intro" aria-label="Nexco Media">
       <div className="hero-copy">
+        <span className="author">Anthony Clark</span>
         <h1>
-          Software tools.
+          Software engineer
           <br />
-          <span>AI systems.</span>
+          <span>&amp;</span> prop builder
         </h1>
         <p>
-          I’m Anthony Clark. I build tools that automate IT work, run AI locally, and bring movie
-          props to life.
+          I automate IT support, run AI models locally, and build movie props with sensors, servos,
+          and sound.
         </p>
-        <div className="flex gap-3 sm:gap-4">
+        <div className="flex items-center gap-7">
           <a className="btn primary" href="#work" data-magnet>
             Explore work <ArrowDown size={18} />
           </a>
-          <a className="btn" href={github} target="_blank" rel="noreferrer" data-magnet>
-            <Github className="mr-0.5" size={18} /> GitHub <ArrowUpRight size={16} />
+          <a className="line-link" href={github} target="_blank" rel="noreferrer" data-magnet>
+            GitHub <ArrowUpRight size={16} />
           </a>
         </div>
       </div>

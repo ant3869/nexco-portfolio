@@ -1,5 +1,5 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { Brand } from './Intro'
+import { Brand, resume } from './Intro'
 import { channels } from '../data/social'
 
 export function Studio() {
@@ -23,13 +23,8 @@ export function Studio() {
           Media is where I share those projects, my experiments with local AI, and the movie props I
           build after hours.
         </p>
-        <a
-          className="line-link"
-          href="/docs/Anthony_Clark_Resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Résumé <ArrowUpRight size={17} />
+        <a className="line-link" href={resume} target="_blank" rel="noreferrer">
+          View résumé (PDF) <ArrowUpRight size={17} />
         </a>
       </div>
     </section>

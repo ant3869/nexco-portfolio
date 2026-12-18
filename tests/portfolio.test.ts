@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { projects, findProjects, byId } from '../src/data/projects.ts'
-import { makeField, projection, shapes, stride } from '../src/visual/geometry.ts'
+import { sample, windowSeconds } from '../src/visual/geometry.ts'
 import { onRequestPost } from '../functions/api/contact.ts'
 import { onRequestGet } from '../functions/api/reddit.ts'
 
@@ -28,14 +28,14 @@ test('search combines case-insensitive words with technology and category', () =
   assert.equal(findProjects('impossible-query', 'All').length, 0)
 })
 
-test('three reproducible fields and finite camera matrices', () => {
-  for (let i = 0; i < shapes.length; i++) {
-    const field = makeField(i)
-    assert.equal(field.length % stride, 0)
-    assert.ok(field.length > 10000 * stride)
-    assert.ok(field.every(Number.isFinite))
-    assert.deepEqual(field, makeField(i))
-    assert.ok(projection(i, { time: 20, x: -1, y: 1 }).every(Number.isFinite))
+test('the waveform frequency matches its time scale and stays inside the display', () => {
+  for (const frequency of [100, 440, 950]) {
+    const quarterCycle = 1 / (4 * windowSeconds * frequency)
+    assert.equal(sample(0.5, frequency, 0, 0), 0)
+    assert.ok(sample(0.5 + quarterCycle, frequency, 0, 0) > 0)
+    assert.ok(Math.abs(sample(0.5 + quarterCycle * 2, frequency, 0, 0)) < 1e-10)
+    for (let x = 0; x <= 1; x += 0.01)
+      for (const offset of [0, 0.5, 1]) assert.ok(Math.abs(sample(x, frequency, 1, offset)) <= 1)
   }
 })
 

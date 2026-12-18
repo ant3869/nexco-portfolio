@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { byId } from '../data/projects'
 
 const meter = byId('pke-meter')
@@ -26,16 +26,16 @@ export default function Engineering() {
   return (
     <section
       id="engineering"
-      className="shell engineering grid-sheen"
+      className="engineering"
       aria-labelledby="engineering-title"
       data-reveal
     >
-      <h2 id="engineering-title" className="section-heading">
-        Engineering
-      </h2>
-      <div className="breakdown">
+      <div className="shell breakdown">
         <div>
-          <h3 className="label mb-5">Inside the PKE meter</h3>
+          <span className="label mb-3">Engineering</span>
+          <h2 id="engineering-title" className="section-heading">
+            Inside the PKE meter
+          </h2>
           {stages.map(({ title, text }, i) => (
             <div className="stage" key={title} data-active={i === active}>
               <h4>
@@ -71,10 +71,7 @@ export default function Engineering() {
               loading="lazy"
               alt="PKE meter prototype wired to a breadboard, with the display and LEDs lit"
             />
-            <figcaption key={active}>
-              <Activity size={18} className="text-neon" />
-              {stages[active].caption}
-            </figcaption>
+            <figcaption key={active}>{stages[active].caption}</figcaption>
           </figure>
           <div className="flex gap-8 mt-4">
             <a className="line-link" href={meter.repoUrl} target="_blank" rel="noreferrer">

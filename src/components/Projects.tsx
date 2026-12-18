@@ -1,17 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  Activity,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Cpu,
-  GitFork,
-  Layers,
-  Search,
-  SquareTerminal,
-  Star,
-  X,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, GitFork, Search, Star, X } from 'lucide-react'
 import {
   byId,
   categories,
@@ -21,12 +9,7 @@ import {
   type Project,
 } from '../data/projects'
 
-const selections = [
-  { project: byId('mission-control'), Icon: SquareTerminal },
-  { project: byId('auraclean'), Icon: Layers },
-  { project: byId('llm-finetune-platform'), Icon: Cpu },
-  { project: byId('pke-meter'), Icon: Activity },
-]
+const selections = ['mission-control', 'auraclean', 'llm-finetune-platform', 'pke-meter'].map(byId)
 
 function Tags({ tech }: { tech: string[] }) {
   return (
@@ -274,6 +257,8 @@ function Archive({ initial, close }: { initial: Project | null; close: () => voi
 }
 
 export default function Projects({ archiveOpen }: { archiveOpen: boolean }) {
+  const [active, setActive] = useState(0)
+  const current = selections[active]
   const [selected, setSelected] = useState<Project | null | undefined>(
     archiveOpen ? null : undefined,
   )
@@ -303,48 +288,67 @@ export default function Projects({ archiveOpen }: { archiveOpen: boolean }) {
           All projects ({projects.length}) <ArrowUpRight size={17} />
         </button>
       </div>
-      <div className="bento">
-        {selections.map(({ project: p, Icon }) => (
-          <article
-            key={p.id}
-            className={`panel tile ${p.id}`}
-            data-reveal
-            onPointerMove={(e) => {
-              if (e.pointerType !== 'mouse') return
-              const rect = e.currentTarget.getBoundingClientRect()
-              e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`)
-              e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`)
-            }}
-          >
-            <div className="tile-title">
-              <Icon className="project-icon" size={30} />
+      <div className="work-browser" data-reveal>
+        <div className="work-index">
+          {selections.map((p, i) => (
+            <article key={p.id} data-selected={active === i}>
               <h3>
                 <button
                   type="button"
-                  aria-haspopup="dialog"
-                  onClick={(e) => show(e.currentTarget, p)}
+                  aria-expanded={active === i}
+                  aria-disabled={active === i}
+                  aria-controls={`summary-${p.id}`}
+                  onClick={() => setActive(i)}
                 >
+                  <span>0{i + 1}</span>
                   {p.title}
+                  <ArrowRight className="ml-auto" size={19} />
                 </button>
               </h3>
-              <a
-                className="icon source"
-                href={p.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${p.title} source on GitHub`}
-                title="Source on GitHub"
-              >
-                <ArrowUpRight size={22} />
-              </a>
-            </div>
-            <p>{p.description}</p>
-            <Tags tech={p.tech.slice(0, 3)} />
-            <div className="preview">
-              <img src={p.image} alt="" loading="lazy" decoding="async" />
-            </div>
-          </article>
-        ))}
+              <div hidden={active !== i} id={`summary-${p.id}`} className="summary">
+                <p>{p.description}</p>
+                <Tags tech={p.tech.slice(0, 3)} />
+                <div className="project-actions">
+                  <button
+                    type="button"
+                    className="line-link"
+                    aria-haspopup="dialog"
+                    onClick={(e) => show(e.currentTarget, p)}
+                  >
+                    Details
+                  </button>
+                  <a
+                    href={p.repoUrl}
+                    className="line-link"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${p.title} source on GitHub`}
+                  >
+                    Source code <ArrowUpRight size={15} />
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  className="work-image md:hidden"
+                  aria-haspopup="dialog"
+                  aria-label={`View ${p.title}`}
+                  onClick={(e) => show(e.currentTarget, p)}
+                >
+                  <img src={p.image} alt="" loading="lazy" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="work-image hidden md:block"
+          aria-haspopup="dialog"
+          aria-label={`View ${current.title}`}
+          onClick={(e) => show(e.currentTarget, current)}
+        >
+          <img key={current.id} src={current.image} alt="" loading="lazy" />
+        </button>
       </div>
       {selected !== undefined && <Archive initial={selected} close={close} />}
     </section>

@@ -1,69 +1,48 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
-import { shapes } from '../visual/geometry'
+import { Pause, Play } from 'lucide-react'
 import { startField } from '../visual/renderer'
+import { windowSeconds } from '../visual/geometry'
 
 export default function Field() {
-  const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const container = useRef<HTMLDivElement>(null)
-  const scene = useRef<ReturnType<typeof startField>>()
-  const stop = useRef(paused)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [frequency, setFrequency] = useState(440)
+  const [play, setPlay] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    const change = () => setPaused(preference.matches)
+    const change = () => {
+      if (preference.matches) setPlay(false)
+    }
     preference.addEventListener('change', change)
     return () => preference.removeEventListener('change', change)
   }, [])
   useEffect(() => {
-    stop.current = paused
-    if (!paused) scene.current?.queue()
-  }, [paused])
-  useEffect(() => {
-    if (!container.current) return
-    const field = startField(container.current, index, () => stop.current)
-    scene.current = field
-    return () => field.dispose()
-  }, [index])
-  function step(n: number) {
-    setIndex((i) => (i + n + shapes.length) % shapes.length)
-  }
+    if (canvas.current) return startField(canvas.current, frequency, play)
+  }, [frequency, play])
   return (
-    <fieldset className="field min-w-0" aria-label="Interactive particle studies">
-      <div className="field-image" ref={container} aria-hidden="true" />
-      <div className="markers" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <b />
-        <b />
-      </div>
-      <div className="field-controls font-mono">
+    <figure className="scope" aria-label="Interactive waveform">
+      <canvas ref={canvas} role="img" aria-label="Simulated pulse over ten milliseconds" />
+      <figcaption>
         <button
           type="button"
-          className="icon"
-          aria-label={paused ? 'Play animation' : 'Pause animation'}
-          onClick={() => setPaused((p) => !p)}
+          onClick={() => setPlay(!play)}
+          aria-label={play ? 'Pause waveform' : 'Play waveform'}
         >
-          {paused ? (
-            <Play size={15} fill="currentColor" />
-          ) : (
-            <Pause size={15} fill="currentColor" />
-          )}
+          {play ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
         </button>
-        <span aria-live="polite" aria-atomic className="readout">
-          <span>
-            0{index + 1} <span className="text-slate-500">/</span> 03
-          </span>
-          <span>{shapes[index]}</span>
-        </span>
-        <button type="button" className="icon" aria-label="Previous shape" onClick={() => step(-1)}>
-          <ArrowLeft size={19} />
-        </button>
-        <button type="button" className="icon" aria-label="Next shape" onClick={() => step(1)}>
-          <ArrowRight size={19} />
-        </button>
-      </div>
-    </fieldset>
+        <label htmlFor="frequency">Frequency</label>
+        <input
+          id="frequency"
+          type="range"
+          min={100}
+          max={950}
+          step={10}
+          value={frequency}
+          aria-valuetext={`${frequency} hertz`}
+          onChange={(e) => setFrequency(e.currentTarget.valueAsNumber)}
+        />
+        <output htmlFor="frequency">{frequency} Hz</output>
+        <span>{windowSeconds * 100} ms/div</span>
+      </figcaption>
+    </figure>
   )
 }

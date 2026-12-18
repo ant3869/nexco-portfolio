@@ -47,9 +47,10 @@ The featured view reads local media. Selecting a channel loads its feed. YouTube
 
 ## Editing the site
 
-- Edit the searchable catalog in `src/data/projects.ts`. Pick the four featured IDs and icons in `src/components/Projects.tsx`. Keep internal projects link-free.
-- Update the profiles, curated posts and saved repository counts in `src/data/social.ts`. The résumé link lives in `src/components/Studio.tsx`. The original files live under `public/`.
-- The field geometry and renderer live in `src/visual/`. The design uses WebGL point sprites with a 2D fallback. Animation pauses offscreen, starts paused under reduced motion and can be toggled manually.
+- Edit the searchable catalog in `src/data/projects.ts`. Pick the four featured IDs in `src/components/Projects.tsx`. Keep internal projects link-free.
+- Update the profiles, curated posts and saved repository counts in `src/data/social.ts`. The header and Studio section share the résumé URL in `src/components/Intro.tsx`. The original files live under `public/`.
+- The interactive signal display in `src/visual/` draws a simulated waveform on a 10 ms time axis. Motion stops when hidden, offscreen, or paused. Visitors who prefer reduced motion start with the waveform and headline rotation paused.
+- `GET /api/news` fetches Hacker News, DEV, The Verge, Spaceflight News and r/technology. A two-minute edge cache and client refresh interval limit load. Individual sources may cache for longer. If the feed fails, the ticker retains the last successful items or offers a direct link and retry.
 - Change the site palette in `tailwind.config.js` and `src/index.css`. Section styles are in `src/styles/`. Font files and their licenses are in `src/fonts/`.
 - Legacy URLs /projects, /about, /social and /contact lead to the corresponding archive, bio, social highlights or contact section. The root URL is canonical.
 

@@ -12,8 +12,8 @@ export default {
         line: 'rgba(255,255,255,.08)',
       },
       fontFamily: {
-        display: ['Space Grotesk', 'Inter', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif'],
+        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
     },

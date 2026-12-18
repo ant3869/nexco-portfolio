@@ -42,7 +42,6 @@
     inset-inline: 0;
     height: 2px;
     background: var(--cyan);
-    box-shadow: 0 0 14px #00f0ff55;
     transform: scaleX(0);
     transition: transform 0.23s;
   }
@@ -87,7 +86,6 @@
   .post-lead {
     isolation: isolate;
     align-items: end;
-    border-radius: 12px;
     overflow: hidden;
     padding: clamp(22px, 2.6vw, 42px);
     background: #080b11;
@@ -141,8 +139,6 @@
   }
   .post-lead::after {
     border: 1px solid #ffffff29;
-    border-radius: inherit;
-    box-shadow: inset 0 1px #ffffff10;
     transition: border-color 0.2s;
   }
   .post-lead:hover::after {
@@ -156,10 +152,8 @@
     width: clamp(50px, 4.6vw, 68px);
     aspect-ratio: 1;
     justify-content: center;
-    border-radius: 50%;
     background: var(--cyan);
     color: #041114;
-    box-shadow: 0 0 28px #00f0ff24;
     transition:
       transform 0.25s,
       background 0.25s;
@@ -172,11 +166,9 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .post-lead .post-copy {
-    text-shadow: 0 1px 8px #020408;
-  }
   .post-copy strong {
     font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
     letter-spacing: -0.035em;
     line-height: 1.16;
     text-wrap: balance;
@@ -186,7 +178,7 @@
     overflow: hidden;
   }
   .post-lead strong {
-    font-size: clamp(1.8rem, 3.1vw, 3.25rem);
+    font-size: clamp(1.45rem, 2.15vw, 2.12rem);
     margin-top: 10px;
   }
   .post-network,
@@ -222,7 +214,6 @@
     width: 31%;
     aspect-ratio: 1.66;
     flex: none;
-    border-radius: 7px;
   }
   .post-row strong {
     font-size: clamp(1.02rem, 1.52vw, 1.38rem);
@@ -260,7 +251,7 @@
   }
   .cover-icon {
     color: #8cdbe8;
-    background: radial-gradient(ellipse at center, #15323c, #0d121b);
+    background: #123339;
   }
   :where(.post-lead) .cover-icon svg {
     position: absolute;
@@ -290,7 +281,7 @@
       monospace;
   }
   .clip-meta .line-link {
-    font-family: Inter, sans-serif;
+    font-family: "Space Grotesk", sans-serif;
   }
   .more-clips {
     display: grid;
@@ -309,10 +300,7 @@
   .reddit-links {
     padding: clamp(24px, 4vw, 56px);
     border: 1px solid #ffffff1a;
-    border-radius: 12px;
-    background:
-      linear-gradient(100deg, #0d1017 10%, #080b14c9),
-      url("/images/art-2.jpg") center 48% / cover;
+    background: #111b20;
   }
   .reddit-links > div {
     margin-right: auto;
@@ -327,13 +315,11 @@
     color: white;
     background: #0d1017;
     border: 1px solid #ffffff26;
-    border-radius: 12px;
     width: min(94vw, 1050px, 133vh);
     max-height: 95dvh;
   }
   .media-viewer::backdrop {
     background: #030409de;
-    backdrop-filter: blur(10px);
   }
   .media-viewer iframe {
     display: block;
@@ -357,16 +343,12 @@
   }
   .repo-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
   }
   .repo-grid a {
-    background: #0d1017;
-    border: 1px solid #ffffff18;
-    padding: 22px;
-    border-radius: 9px;
-  }
-  .repo-grid a {
+    border-top: 1px solid #ffffff26;
+    padding: 18px 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -401,7 +383,6 @@
   .activity-grid i {
     background: #171c25;
     aspect-ratio: 1.35;
-    border-radius: 2px;
   }
   .activity-grid [data-level="1"] {
     background: #12444d;
@@ -438,13 +419,6 @@
     }
   }
   @media (max-width: 860px) and (min-width: 768px) {
-    .bar nav {
-      gap: 15px;
-      left: 51%;
-    }
-    .bar nav a {
-      font-size: 0.85rem;
-    }
     .channel-list button {
       font-size: 0.77rem;
       gap: 4px;
@@ -465,7 +439,6 @@
     }
     .social-heading h2 {
       margin-bottom: 20px;
-      font-size: clamp(1.9rem, 7.8vw, 2.4rem);
     }
     .channel-list button {
       flex: 1;
@@ -524,14 +497,13 @@
       gap: 8px;
     }
     .repo-grid a {
-      padding: 16px;
+      padding: 16px 0;
     }
     .post-network {
       font-size: 0.69rem;
     }
     .activity-grid i {
       aspect-ratio: 0.95;
-      border-radius: 1px;
     }
   }
   @media (max-width: 1030px) {
