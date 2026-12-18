@@ -84,14 +84,14 @@
     border: 1px solid #ffffffcf;
     transition: transform 0.2s, color 0.2s, background-color 0.2s;
   }
-  .photo-pin[aria-pressed="true"] span {
+  .photo-pin:where([aria-pressed="true"]) span {
     color: #031115;
     background: var(--cyan);
     border-color: var(--cyan);
     outline: 1px solid #071015;
     outline-offset: 2px;
   }
-  .photo-pin:is(:hover, :focus-visible) span {
+  .photo-pin:where(:hover, :focus-visible) span {
     transform: scale(1.12);
   }
   .study-copy {

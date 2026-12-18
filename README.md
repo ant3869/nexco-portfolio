@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The build type-checks the client, functions and tests, then runs the suite before bundling both pages. Biome checks the source and Node’s test runner executes the TypeScript tests. Vite alone does not run Pages Functions. For full-stack development, build first, put local secrets in an untracked `.dev.vars` file and run `npx wrangler pages dev dist` from this directory.
+The build type-checks the client, functions and tests before bundling both pages. Biome checks the source and Node’s test runner executes the TypeScript tests. Vite alone does not run Pages Functions. For full-stack development, build first, put local secrets in an untracked `.dev.vars` file and run `npx wrangler pages dev dist` from this directory.
 
 ## Cloudflare Pages
 
