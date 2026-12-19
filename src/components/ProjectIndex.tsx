@@ -106,7 +106,7 @@ function ProjectDetail({ project: p }: { project: Project }) {
             </a>
           )}
           {p.category === 'Hardware' && (
-            <a className="line-link" href={`/?build=${encodeURIComponent(p.id)}#engineering`}>
+            <a className="line-link" href={`/?build=${encodeURIComponent(p.id === 'proton-pack-2' ? 'proton-pack' : p.id)}#engineering`}>
               Explore builds <ArrowRight size={15} />
             </a>
           )}
@@ -122,7 +122,7 @@ export default function ProjectIndex() {
   const { results, current } = catalogResults(state)
   const mobile = useSyncExternalStore(subscribe, () => narrow.matches)
   const search = useRef<HTMLInputElement>(null)
-  const reveal = useRef(mobile && Boolean(state.selected))
+  const reveal = useRef(Boolean(state.selected))
 
   useLayoutEffect(() => {
     if (!reveal.current || !state.selected) return
