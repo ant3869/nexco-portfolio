@@ -7,7 +7,13 @@ async function run() {
   const browser = await chromium.launch({channel:'chrome',headless:true})
   try {
     const page = await browser.newPage({viewport:{width:1360,height:910}, deviceScaleFactor:0.65,reducedMotion:'reduce'})
-    page.setDefaultTimeout(5000)
+    page.setDefaultTimeout(8000)
+    await page.addInitScript(()=>{
+      window.addEventListener('pagereveal', e=>{
+        window.pageTransition = e.viewTransition ? 'started' : 'off'
+        if(e.viewTransition)e.viewTransition.finished.then(()=>window.pageTransition='finished')
+      })
+    })
     const errors = []
     page.on('pageerror', e=>errors.push(e.message))
     await page.route('**/*', async route=>{
@@ -45,6 +51,7 @@ async function run() {
     await page.locator('#catalog-title').waitFor()
     assert.equal(await page.locator('.catalog-row').count(),16)
     assert.equal(await page.locator('dialog').count(),0)
+    assert.equal(await page.evaluate(()=>window.pageTransition),'off')
     await capture('projects')
     await page.getByRole('button',{name:'Hardware',exact:true}).click()
     await page.getByLabel('Search projects',{exact:true}).fill('C++')
@@ -94,9 +101,14 @@ async function run() {
     await page.emulateMedia({reducedMotion:'no-preference'})
     await page.getByRole('link',{name:'Selected work',exact:true}).click()
     await page.waitForURL(base+'/#work')
+    await page.waitForFunction(()=>window.pageTransition==='finished')
+    await page.locator('.work-index article').nth(1).getByRole('heading').getByRole('button').click()
+    assert.match(await page.locator('.work-image:visible').getAttribute('href'),/mission-control/)
     await page.getByRole('link',{name:/All projects/}).click()
     await page.waitForURL(base+'/projects')
     await page.locator('#catalog-title').waitFor()
+    await page.waitForFunction(()=>window.pageTransition==='finished')
+    assert.deepEqual(errors,[])
     console.log('page qa passed: routes, history, search, 16 projects, three builds, markers, 14 widths')
   } finally {await browser.close()}
 }

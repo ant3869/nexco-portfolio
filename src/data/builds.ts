@@ -30,7 +30,7 @@ export const builds: Build[] = [
     notes: [
       {
         title: 'Lights and feedback',
-        text: 'The red lights are the part you can see from across the room. The person wearing the pack feels the vibration, too.',
+        text: 'The red lights show the pack is active. The wearer can feel the vibration through the pack, even with the lights behind them.',
         x: 25, y: 72,
       },
       {
@@ -80,7 +80,7 @@ export const builds: Build[] = [
     notes: [
       {
         title: 'Printed housing',
-        text: 'The long center channel sits between two raised rails. The open top gives a clear view of the shell’s shape in this workbench photo.',
+        text: 'Two raised rails run the length of the 3D-printed shell, leaving the center of the trap open.',
         x: 58, y: 32,
       },
       {
